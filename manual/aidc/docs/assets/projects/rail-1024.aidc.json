@@ -1,0 +1,2502 @@
+{
+  "schemaVersion": 1,
+  "id": "rail-1024",
+  "name": "AMD Instinct MI355X · 1,024 GPU · 4 SUs",
+  "description": "400G Rail planning study · 4 SUs, 32 hosts each",
+  "client": "Sample Client",
+  "author": "AIDC Studio",
+  "createdAt": "2026-12-22T00:26:23.653Z",
+  "updatedAt": "2026-12-22T00:26:23.653Z",
+  "standards": {
+    "rackForm": "eia-310-19",
+    "rackPower": "ac-pdu",
+    "liquid": {
+      "connector": "vendor",
+      "rackManifold": "vendor",
+      "cduClass": "facility-2mw",
+      "cduRatingBasis": "vendor",
+      "fluid": "pg25"
+    },
+    "air": "crah-perimeter",
+    "facilityPrecheck": "off",
+    "strictness": "advisory",
+    "includeDraftSpecs": false,
+    "pinned": {
+      "rack": [
+        "eia-310@e"
+      ]
+    },
+    "inferred": true
+  },
+  "site": {
+    "name": "Sample AI Campus",
+    "location": "Gyeonggi-do, KR",
+    "latitude": 37,
+    "longitude": 127.1,
+    "elevationM": 40,
+    "climate": {
+      "designDryBulbC": 33.5,
+      "designWetBulbC": 27.2,
+      "annualMeanC": 12.8,
+      "economizerHours": 5200
+    },
+    "utility": [
+      {
+        "id": "feed-a",
+        "name": "154 kV Feed A",
+        "voltageKV": 154,
+        "capacityMVA": 40,
+        "substation": "North S/S",
+        "availableFrom": "2027-03-01"
+      },
+      {
+        "id": "feed-b",
+        "name": "154 kV Feed B",
+        "voltageKV": 154,
+        "capacityMVA": 40,
+        "substation": "South S/S",
+        "availableFrom": "2027-05-01"
+      }
+    ],
+    "electricityUSDPerKWh": 0.125,
+    "carbonKgPerKWh": 0.43,
+    "waterUSDPerM3": 1.1
+  },
+  "halls": [
+    {
+      "id": "hall-a",
+      "name": "AMD Instinct MI355X hall",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 20.4,
+      "depth": 13.8,
+      "clearHeight": 6,
+      "raisedFloorHeight": 0,
+      "ceilingPlenumHeight": 2.38,
+      "floorLoadingKgPerM2": 1500,
+      "tileSize": 0.6,
+      "itPowerBudgetKW": 2100,
+      "liquidCoolingBudgetKW": 1700,
+      "airCoolingBudgetKW": 500,
+      "keepouts": [],
+      "trayHeight": 2.9,
+      "facility": {
+        "generatorAcceptanceS": 15,
+        "tcsManifoldPsig": 45,
+        "rackBbuAllowed": true,
+        "containment": "hot-aisle"
+      },
+      "layoutPolicy": {
+        "templateId": "std-eia-liquid-uqd-du",
+        "containment": "hot-aisle",
+        "orientation": "x",
+        "grid": {
+          "columns": 2,
+          "rows": 2
+        },
+        "corridors": {
+          "coldAisleM": 1.5,
+          "hotAisleM": 1.2,
+          "transportM": 2.4,
+          "egressM": 1.2
+        },
+        "crahStrategy": "perimeter",
+        "crahWalls": [
+          "W",
+          "E"
+        ],
+        "objective": "max-gpus",
+        "separateNetworkRoom": false,
+        "servicesZone": "row-ends",
+        "reserveServicePositions": false,
+        "autoOrientation": false
+      },
+      "storageRequirements": {
+        "datasetTB": 100,
+        "checkpointTB": 0,
+        "retainedCheckpoints": 1,
+        "replicas": 2,
+        "concurrentJobs": 1,
+        "readGBpsPerJob": 4,
+        "checkpointWindowS": 60
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq-du01-a-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU01-A-CDU1",
+      "position": {
+        "x": 6,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-A-01",
+      "position": {
+        "x": 6.9,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-A-02",
+      "position": {
+        "x": 7.5,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-A-NET1",
+      "position": {
+        "x": 8.1,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "networkRole": "scale-out-leaf",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-spn01",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-A-SPN01",
+      "position": {
+        "x": 8.7,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "networkRole": "scale-out-spine"
+    },
+    {
+      "id": "eq-du01-b-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU01-B-CDU1",
+      "position": {
+        "x": 6,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-B-01",
+      "position": {
+        "x": 6.9,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-B-02",
+      "position": {
+        "x": 7.5,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-B-NET1",
+      "position": {
+        "x": 8.1,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-shared-sto1",
+      "catalogId": "storage-rack-afa",
+      "hallId": "hall-a",
+      "tag": "SU01-B-SHARED-STO1",
+      "position": {
+        "x": 8.7,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-du02-a-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU02-A-CDU1",
+      "position": {
+        "x": 12,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-a-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU02-A-01",
+      "position": {
+        "x": 12.9,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-a-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU02-A-02",
+      "position": {
+        "x": 13.5,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-a-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU02-A-NET1",
+      "position": {
+        "x": 14.1,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-a",
+      "waveId": "wave-01",
+      "networkRole": "scale-out-leaf",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-a-fen02",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU02-A-FEN02",
+      "position": {
+        "x": 14.7,
+        "y": 3.1
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-a",
+      "waveId": "wave-01",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-b-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU02-B-CDU1",
+      "position": {
+        "x": 12,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-b-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU02-B-01",
+      "position": {
+        "x": 12.9,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-b-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU02-B-02",
+      "position": {
+        "x": 13.5,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-b-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU02-B-NET1",
+      "position": {
+        "x": 14.1,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-b",
+      "waveId": "wave-01",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 2
+      }
+    },
+    {
+      "id": "eq-du02-b-shared-cpu1",
+      "catalogId": "cpu-rack-2s-20",
+      "hallId": "hall-a",
+      "tag": "SU02-B-SHARED-CPU1",
+      "position": {
+        "x": 14.7,
+        "y": 5.5
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-02",
+      "rowId": "pod-02-b",
+      "waveId": "wave-01",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-du03-a-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU03-A-CDU1",
+      "position": {
+        "x": 6,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-a-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU03-A-01",
+      "position": {
+        "x": 6.9,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-a-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU03-A-02",
+      "position": {
+        "x": 7.5,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-a-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU03-A-NET1",
+      "position": {
+        "x": 8.1,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-a",
+      "waveId": "wave-02",
+      "networkRole": "scale-out-leaf",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-a-stn03",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU03-A-STN03",
+      "position": {
+        "x": 8.7,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-a",
+      "waveId": "wave-02",
+      "networkRole": "storage",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-b-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU03-B-CDU1",
+      "position": {
+        "x": 6,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-b-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU03-B-01",
+      "position": {
+        "x": 6.9,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-b-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU03-B-02",
+      "position": {
+        "x": 7.5,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-b-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU03-B-NET1",
+      "position": {
+        "x": 8.1,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-b",
+      "waveId": "wave-02",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 3
+      }
+    },
+    {
+      "id": "eq-du03-b-shared-mgt1",
+      "catalogId": "mgmt-rack-42u",
+      "hallId": "hall-a",
+      "tag": "SU03-B-SHARED-MGT1",
+      "position": {
+        "x": 8.7,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-03",
+      "rowId": "pod-03-b",
+      "waveId": "wave-02",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-du04-a-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU04-A-CDU1",
+      "position": {
+        "x": 12,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-a-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU04-A-01",
+      "position": {
+        "x": 12.9,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-a-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU04-A-02",
+      "position": {
+        "x": 13.5,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-a",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-a-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU04-A-NET1",
+      "position": {
+        "x": 14.1,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-a",
+      "waveId": "wave-02",
+      "networkRole": "scale-out-leaf",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-a-oob04",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU04-A-OOB04",
+      "position": {
+        "x": 14.7,
+        "y": 8.2
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-a",
+      "waveId": "wave-02",
+      "networkRole": "oob",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-b-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU04-B-CDU1",
+      "position": {
+        "x": 12,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-b-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU04-B-01",
+      "position": {
+        "x": 12.9,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-b-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU04-B-02",
+      "position": {
+        "x": 13.5,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-b",
+      "waveId": "wave-02",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-du04-b-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU04-B-NET1",
+      "position": {
+        "x": 14.1,
+        "y": 10.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "podId": "pod-04",
+      "rowId": "pod-04-b",
+      "waveId": "wave-02",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 4
+      }
+    },
+    {
+      "id": "eq-crah-w01",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-W01",
+      "position": {
+        "x": 1.6,
+        "y": 3.95
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "waveId": "wave-01"
+    },
+    {
+      "id": "eq-crah-w02",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-W02",
+      "position": {
+        "x": 1.6,
+        "y": 9.85
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "waveId": "wave-01"
+    },
+    {
+      "id": "eq-crah-e01",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-E01",
+      "position": {
+        "x": 18.8,
+        "y": 3.95
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "waveId": "wave-01"
+    },
+    {
+      "id": "eq-crah-e02",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-E02",
+      "position": {
+        "x": 18.8,
+        "y": 9.85
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "waveId": "wave-01"
+    }
+  ],
+  "containments": [
+    {
+      "id": "cont-pod-01",
+      "hallId": "hall-a",
+      "kind": "hot-aisle",
+      "rect": {
+        "x": 4.8,
+        "y": 3.7,
+        "w": 4.2,
+        "d": 1.2
+      },
+      "height": 2.3,
+      "roof": true,
+      "endDoors": true,
+      "ductedToPlenum": true,
+      "podId": "pod-01"
+    },
+    {
+      "id": "cont-pod-02",
+      "hallId": "hall-a",
+      "kind": "hot-aisle",
+      "rect": {
+        "x": 11.399999999999999,
+        "y": 3.7,
+        "w": 4.2,
+        "d": 1.2
+      },
+      "height": 2.3,
+      "roof": true,
+      "endDoors": true,
+      "ductedToPlenum": true,
+      "podId": "pod-02"
+    },
+    {
+      "id": "cont-pod-03",
+      "hallId": "hall-a",
+      "kind": "hot-aisle",
+      "rect": {
+        "x": 4.8,
+        "y": 8.799999999999999,
+        "w": 4.2,
+        "d": 1.2
+      },
+      "height": 2.3,
+      "roof": true,
+      "endDoors": true,
+      "ductedToPlenum": true,
+      "podId": "pod-03"
+    },
+    {
+      "id": "cont-pod-04",
+      "hallId": "hall-a",
+      "kind": "hot-aisle",
+      "rect": {
+        "x": 11.399999999999999,
+        "y": 8.799999999999999,
+        "w": 4.2,
+        "d": 1.2
+      },
+      "height": 2.3,
+      "roof": true,
+      "endDoors": true,
+      "ductedToPlenum": true,
+      "podId": "pod-04"
+    }
+  ],
+  "trays": [
+    {
+      "id": "tray-pod-01-a",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 9,
+          "y": 2.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-01-b",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 9,
+          "y": 5.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-02-a",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 15,
+          "y": 2.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-02-b",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 15,
+          "y": 5.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-03-a",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 9,
+          "y": 7.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-03-b",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 9,
+          "y": 10.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-04-a",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 15,
+          "y": 7.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-pod-04-b",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 14.4,
+          "y": 10.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 4
+    },
+    {
+      "id": "tray-main-x1",
+      "hallId": "hall-a",
+      "kind": "main",
+      "points": [
+        {
+          "x": 9.45,
+          "y": 2.65,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 2.8,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 5.8,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 7.9,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 10.9,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 11.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.45,
+      "cableCount": 20
+    },
+    {
+      "id": "drop-pod-01-a-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 9,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 2.8,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-01-b-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 9,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 5.8,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-03-a-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 9,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 7.9,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-03-b-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 9,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 10.9,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-02-a-lead-x1",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 2.8,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 2.95,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-02-b-lead-x1",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 5.8,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 5.95,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-04-a-lead-x1",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 7.9,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 8.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-04-b-lead-x1",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 9.45,
+          "y": 10.9,
+          "z": 3.25
+        },
+        {
+          "x": 9.45,
+          "y": 11.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 4
+    },
+    {
+      "id": "tray-main-x2",
+      "hallId": "hall-a",
+      "kind": "main",
+      "points": [
+        {
+          "x": 14.85,
+          "y": 10.75,
+          "z": 3.25
+        },
+        {
+          "x": 14.85,
+          "y": 10.9,
+          "z": 3.25
+        },
+        {
+          "x": 14.85,
+          "y": 11.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.45,
+      "cableCount": 4
+    },
+    {
+      "id": "drop-pod-04-b-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 14.4,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 14.85,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 14.85,
+          "y": 10.9,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 4
+    },
+    {
+      "id": "tray-main-x3",
+      "hallId": "hall-a",
+      "kind": "main",
+      "points": [
+        {
+          "x": 15.45,
+          "y": 2.65,
+          "z": 3.25
+        },
+        {
+          "x": 15.45,
+          "y": 2.8,
+          "z": 3.25
+        },
+        {
+          "x": 15.45,
+          "y": 5.8,
+          "z": 3.25
+        },
+        {
+          "x": 15.45,
+          "y": 7.9,
+          "z": 3.25
+        },
+        {
+          "x": 15.45,
+          "y": 11.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.45,
+      "cableCount": 15
+    },
+    {
+      "id": "drop-pod-02-a-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 15,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 2.8,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-02-b-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 15,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 5.8,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 5.8,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "drop-pod-04-a-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 15,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 7.9,
+          "z": 2.9
+        },
+        {
+          "x": 15.45,
+          "y": 7.9,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 5
+    },
+    {
+      "id": "tray-mgmt-eq-crah-w01",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 1.6,
+          "y": 3.95,
+          "z": 2.9
+        },
+        {
+          "x": 1.6,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 5.4,
+          "y": 2.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    },
+    {
+      "id": "tray-mgmt-eq-crah-w02",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 1.6,
+          "y": 9.85,
+          "z": 2.9
+        },
+        {
+          "x": 1.6,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 5.4,
+          "y": 10.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    },
+    {
+      "id": "tray-mgmt-eq-crah-e01",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 18.8,
+          "y": 3.95,
+          "z": 2.9
+        },
+        {
+          "x": 18.8,
+          "y": 2.8,
+          "z": 2.9
+        },
+        {
+          "x": 15,
+          "y": 2.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    },
+    {
+      "id": "tray-mgmt-eq-crah-e02",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 18.8,
+          "y": 9.85,
+          "z": 2.9
+        },
+        {
+          "x": 18.8,
+          "y": 10.9,
+          "z": 2.9
+        },
+        {
+          "x": 14.4,
+          "y": 10.9,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    }
+  ],
+  "busways": [
+    {
+      "id": "bus-A-pod-01-a",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 2.98,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 2.98,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-01"
+        },
+        {
+          "x": 7.5,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-02"
+        },
+        {
+          "x": 8.1,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-spn01"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-01-a",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 3.18,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 3.18,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-01"
+        },
+        {
+          "x": 7.5,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-02"
+        },
+        {
+          "x": 8.1,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 3.1,
+          "equipmentId": "eq-du01-a-spn01"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-01-b",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 5.42,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 5.42,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-01"
+        },
+        {
+          "x": 7.5,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-02"
+        },
+        {
+          "x": 8.1,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-shared-sto1"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-01-b",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 5.62,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 5.62,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-01"
+        },
+        {
+          "x": 7.5,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-02"
+        },
+        {
+          "x": 8.1,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 5.5,
+          "equipmentId": "eq-du01-b-shared-sto1"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-02-a",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 2.98,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 2.98,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-01"
+        },
+        {
+          "x": 13.5,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-02"
+        },
+        {
+          "x": 14.1,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-fen02"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-02-a",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 3.18,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 3.18,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-01"
+        },
+        {
+          "x": 13.5,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-02"
+        },
+        {
+          "x": 14.1,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 3.1,
+          "equipmentId": "eq-du02-a-fen02"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-02-b",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 5.42,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 5.42,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-01"
+        },
+        {
+          "x": 13.5,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-02"
+        },
+        {
+          "x": 14.1,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-shared-cpu1"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-02-b",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 5.62,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 5.62,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-01"
+        },
+        {
+          "x": 13.5,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-02"
+        },
+        {
+          "x": 14.1,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 5.5,
+          "equipmentId": "eq-du02-b-shared-cpu1"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-03-a",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 8.08,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 8.08,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-01"
+        },
+        {
+          "x": 7.5,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-02"
+        },
+        {
+          "x": 8.1,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-stn03"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-03-a",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 8.28,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 8.28,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-01"
+        },
+        {
+          "x": 7.5,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-02"
+        },
+        {
+          "x": 8.1,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 8.2,
+          "equipmentId": "eq-du03-a-stn03"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-03-b",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 10.52,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 10.52,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-01"
+        },
+        {
+          "x": 7.5,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-02"
+        },
+        {
+          "x": 8.1,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-shared-mgt1"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-03-b",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 5.4,
+          "y": 10.72,
+          "z": 2.68
+        },
+        {
+          "x": 9,
+          "y": 10.72,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 6.9,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-01"
+        },
+        {
+          "x": 7.5,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-02"
+        },
+        {
+          "x": 8.1,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-net1"
+        },
+        {
+          "x": 8.7,
+          "y": 10.6,
+          "equipmentId": "eq-du03-b-shared-mgt1"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-04-a",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 8.08,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 8.08,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-01"
+        },
+        {
+          "x": 13.5,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-02"
+        },
+        {
+          "x": 14.1,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-oob04"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-04-a",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 8.28,
+          "z": 2.68
+        },
+        {
+          "x": 15,
+          "y": 8.28,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-01"
+        },
+        {
+          "x": 13.5,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-02"
+        },
+        {
+          "x": 14.1,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-net1"
+        },
+        {
+          "x": 14.7,
+          "y": 8.2,
+          "equipmentId": "eq-du04-a-oob04"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-04-b",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 10.52,
+          "z": 2.68
+        },
+        {
+          "x": 14.4,
+          "y": 10.52,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-01"
+        },
+        {
+          "x": 13.5,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-02"
+        },
+        {
+          "x": 14.1,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-net1"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-04-b",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 11.4,
+          "y": 10.72,
+          "z": 2.68
+        },
+        {
+          "x": 14.4,
+          "y": 10.72,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 12.9,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-01"
+        },
+        {
+          "x": 13.5,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-02"
+        },
+        {
+          "x": 14.1,
+          "y": 10.6,
+          "equipmentId": "eq-du04-b-net1"
+        }
+      ]
+    }
+  ],
+  "power": {
+    "distributionVoltageV": 415,
+    "distribution": "busway",
+    "upsRedundancy": "block-redundant",
+    "generatorRedundancy": "N+1",
+    "transformerRedundancy": "2N",
+    "upsCatalogId": "ups-generic-1200",
+    "generatorCatalogId": "genset-2500",
+    "transformerCatalogId": "xfmr-3000",
+    "rppCatalogId": "rpp-800a",
+    "batteryMinutes": 5,
+    "powerFactor": 0.97,
+    "deratingFactor": 0.8,
+    "diversityFactor": 0.9,
+    "mechanicalOnUps": true,
+    "powerSmoothing": "rack-level"
+  },
+  "cooling": {
+    "fwsSupplyC": 30,
+    "fwsReturnC": 40,
+    "tcsSupplyC": 35,
+    "supplyAirC": 24,
+    "cduCatalogId": "cdu-row-l2l-1400",
+    "crahCatalogId": "crah-generic-400",
+    "chillerCatalogId": "chiller-ac-1500",
+    "heatRejection": "hybrid",
+    "cduRedundancy": "N+1",
+    "crahRedundancy": "N+1",
+    "chillerRedundancy": "N+1",
+    "economizer": true,
+    "tcsDeltaTK": 10,
+    "hydraulics": {
+      "pumpSpeedPct": 46
+    }
+  },
+  "network": {
+    "scaleOut": {
+      "closWiring": {},
+      "fabric": "roce-generic-400",
+      "topology": "rail-optimized",
+      "tiers": "auto",
+      "oversubscription": 0.8620689655172414,
+      "switchCatalogId": "generic-roce-400",
+      "leafPlacement": "end-of-row",
+      "spinePlacement": "distributed",
+      "accessPlacement": "reference",
+      "separateRoom": false
+    },
+    "frontend": {
+      "enabled": true,
+      "fabric": "ethernet-400",
+      "switchCatalogId": "generic-roce-400",
+      "oversubscription": 2
+    },
+    "storage": {
+      "enabled": true,
+      "fabric": "ethernet-400",
+      "switchCatalogId": "generic-roce-400",
+      "oversubscription": 1
+    },
+    "oob": {
+      "enabled": true,
+      "fabric": "ethernet-1g",
+      "switchCatalogId": "switch-oob-1g-48",
+      "oversubscription": 4
+    },
+    "cabling": {
+      "maxCopperM": 2.5,
+      "allowActiveCopper": true,
+      "slackPerEndM": 1.5,
+      "routeFactor": 1.25,
+      "preferSingleMode": false
+    },
+    "trafficWorkloadId": "wl-pretrain-405b"
+  },
+  "workloads": [
+    {
+      "id": "wl-pretrain-405b",
+      "name": "LLM Pre-training — 405B dense",
+      "kind": "llm-pretrain",
+      "gpuShare": 1,
+      "model": {
+        "name": "Dense-405B",
+        "paramsB": 405,
+        "activeParamsB": 405,
+        "layers": 126,
+        "hiddenSize": 16384,
+        "seqLen": 8192
+      },
+      "training": {
+        "tokensB": 15000,
+        "globalBatchTokensM": 16,
+        "precision": "fp8",
+        "tp": 8,
+        "pp": 8,
+        "ep": 1,
+        "activationRecompute": true,
+        "activationRecomputeMode": "selective",
+        "checkpointEveryMin": 30,
+        "checkpointDurationS": 90,
+        "mtbfHoursPerGpu": 50000
+      },
+      "durationDays": 60
+    }
+  ],
+  "schedule": {
+    "projectStart": "2026-10-05",
+    "waves": [
+      {
+        "id": "wave-01",
+        "name": "Wave 1",
+        "podIds": [
+          "pod-01",
+          "pod-02"
+        ]
+      },
+      {
+        "id": "wave-02",
+        "name": "Wave 2",
+        "podIds": [
+          "pod-03",
+          "pod-04"
+        ]
+      }
+    ],
+    "workDaysPerWeek": 6,
+    "hoursPerDay": 10,
+    "crews": {
+      "electrical": 4,
+      "mechanical": 3,
+      "rackAndStack": 2,
+      "cabling": 4,
+      "commissioning": 2
+    },
+    "crewSize": 6
+  },
+  "pricing": {
+    "currency": "USD",
+    "fxKRWPerUSD": 1380,
+    "itemOverrides": {},
+    "cableOverrides": {},
+    "laborUSDPerHour": 85,
+    "shellUSDPerM2": 4500,
+    "contingency": 0.08,
+    "depreciationYears": {
+      "it": 5,
+      "facility": 20
+    }
+  },
+  "notes": [
+    {
+      "id": "reference-hydraulic-basis",
+      "section": "cooling",
+      "title": "Sample CDU operating point",
+      "body": "The water-network study uses a 46% pump speed planning setpoint. Flow, velocity and heat removal are evaluated against the installed rack profile."
+    },
+    {
+      "id": "gpu-example-storage-basis",
+      "section": "overview",
+      "title": "Storage provisioning scope",
+      "body": "Planning assumption: a 100 TB dataset, two copies, and 4 GB/s of read traffic for each group of up to 576 accelerators. 1 all-flash racks are placed from these inputs, including their power, cooling, costs and ports. The storage fabric carries the planned storage traffic. Adjust the demand for actual datasets, checkpoint traffic and jobs."
+    }
+  ],
+  "planning": {
+    "mode": "reference"
+  },
+  "growth": "single-build",
+  "scalableUnits": [
+    {
+      "id": "su-hall-a",
+      "hallId": "hall-a",
+      "name": "MI355X 256 GPU SU",
+      "count": 4,
+      "templateId": "std-eia-liquid-uqd-du",
+      "platformId": "amd-mi355x-dlc-8x",
+      "computeRacks": 4,
+      "basis": "user-defined",
+      "services": {
+        "storage": {
+          "catalogId": "storage-rack-afa",
+          "perUnit": 0,
+          "shared": 1
+        },
+        "cpu": {
+          "catalogId": "cpu-rack-2s-20",
+          "perUnit": 0,
+          "shared": 1
+        },
+        "management": {
+          "catalogId": "mgmt-rack-42u",
+          "perUnit": 0,
+          "shared": 1
+        }
+      },
+      "cooling": {
+        "catalogId": "cdu-row-l2l-1400",
+        "unitsPerSU": "auto"
+      },
+      "network": {
+        "switchCatalogId": "generic-roce-400",
+        "topology": "rail-optimized"
+      }
+    }
+  ]
+}

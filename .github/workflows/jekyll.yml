@@ -58,11 +58,14 @@ jobs:
           sudo apt-get install -y imagemagick
           # Jupyter install (Jupyter Notebook converter)
           pip install jupyter nbconvert
+          pip install -r manual/aidc/requirements.txt
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Build AIDC Studio manual
+        run: mkdocs build --strict --config-file manual/aidc/mkdocs.yml --site-dir "$PWD/_site/studio/aidc-studio/manual"
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

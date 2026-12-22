@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "id": "mi355x-amd-256",
+  "name": "AMD Instinct MI355X · MI3XX Reference · 256 GPU",
+  "description": "Configuration based on AMD Instinct MI3XX Reference Design · single switch, modular chassis and scheduled Rail. Facility and workload inputs are editable.",
+  "client": "Sample Client",
+  "author": "AIDC Studio",
+  "createdAt": "2026-12-22T00:26:22.238Z",
+  "updatedAt": "2026-12-22T00:26:22.238Z",
+  "standards": {
+    "rackForm": "eia-310-19",
+    "rackPower": "ac-pdu",
+    "liquid": {
+      "connector": "vendor",
+      "rackManifold": "vendor",
+      "cduClass": "facility-2mw",
+      "cduRatingBasis": "vendor",
+      "fluid": "pg25"
+    },
+    "air": "crah-perimeter",
+    "facilityPrecheck": "off",
+    "strictness": "advisory",
+    "includeDraftSpecs": false,
+    "pinned": {
+      "rack": [
+        "eia-310@e"
+      ]
+    },
+    "inferred": true
+  },
+  "site": {
+    "name": "Sample AI Campus",
+    "location": "Gyeonggi-do, KR",
+    "latitude": 37,
+    "longitude": 127.1,
+    "elevationM": 40,
+    "climate": {
+      "designDryBulbC": 33.5,
+      "designWetBulbC": 27.2,
+      "annualMeanC": 12.8,
+      "economizerHours": 5200
+    },
+    "utility": [
+      {
+        "id": "feed-a",
+        "name": "154 kV Feed A",
+        "voltageKV": 154,
+        "capacityMVA": 40,
+        "substation": "North S/S",
+        "availableFrom": "2027-03-01"
+      },
+      {
+        "id": "feed-b",
+        "name": "154 kV Feed B",
+        "voltageKV": 154,
+        "capacityMVA": 40,
+        "substation": "South S/S",
+        "availableFrom": "2027-05-01"
+      }
+    ],
+    "electricityUSDPerKWh": 0.125,
+    "carbonKgPerKWh": 0.43,
+    "waterUSDPerM3": 1.1
+  },
+  "halls": [
+    {
+      "id": "hall-a",
+      "name": "AMD Instinct MI355X · MI3XX Reference hall",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 9,
+      "depth": 15,
+      "clearHeight": 6,
+      "raisedFloorHeight": 0,
+      "ceilingPlenumHeight": 2.38,
+      "floorLoadingKgPerM2": 1500,
+      "tileSize": 0.6,
+      "itPowerBudgetKW": 600,
+      "liquidCoolingBudgetKW": 500,
+      "airCoolingBudgetKW": 200,
+      "keepouts": [],
+      "trayHeight": 2.9,
+      "facility": {
+        "generatorAcceptanceS": 15,
+        "tcsManifoldPsig": 45,
+        "rackBbuAllowed": true,
+        "containment": "hot-aisle"
+      },
+      "layoutPolicy": {
+        "templateId": "std-eia-liquid-uqd-du",
+        "containment": "hot-aisle",
+        "orientation": "y",
+        "grid": {
+          "columns": 1,
+          "rows": 1
+        },
+        "corridors": {
+          "coldAisleM": 1.5,
+          "hotAisleM": 1.2,
+          "transportM": 2.4,
+          "egressM": 1.2
+        },
+        "crahStrategy": "perimeter",
+        "crahWalls": [
+          "S",
+          "N"
+        ],
+        "objective": "max-gpus",
+        "separateNetworkRoom": false,
+        "servicesZone": "row-ends",
+        "reserveServicePositions": false,
+        "autoOrientation": true
+      },
+      "storageRequirements": {
+        "datasetTB": 100,
+        "checkpointTB": 0,
+        "retainedCheckpoints": 1,
+        "replicas": 2,
+        "concurrentJobs": 1,
+        "readGBpsPerJob": 4,
+        "checkpointWindowS": 60
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq-du01-a-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU01-A-CDU1",
+      "position": {
+        "x": 3.1,
+        "y": 5.4
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-A-01",
+      "position": {
+        "x": 3.1,
+        "y": 6.3
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-A-02",
+      "position": {
+        "x": 3.1,
+        "y": 6.9
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-A-NET1",
+      "position": {
+        "x": 3.1,
+        "y": 7.5
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "networkRole": "scale-out-leaf",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-fen01",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-A-FEN01",
+      "position": {
+        "x": 3.1,
+        "y": 8.1
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-stn02",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-A-STN02",
+      "position": {
+        "x": 3.1,
+        "y": 8.7
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "networkRole": "storage",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-a-shared-cpu1",
+      "catalogId": "cpu-rack-2s-20",
+      "hallId": "hall-a",
+      "tag": "SU01-A-SHARED-CPU1",
+      "position": {
+        "x": 3.1,
+        "y": 9.3
+      },
+      "rotationDeg": 90,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-a",
+      "waveId": "wave-01",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-du01-b-cdu1",
+      "catalogId": "cdu-row-l2l-1400",
+      "hallId": "hall-a",
+      "tag": "SU01-B-CDU1",
+      "position": {
+        "x": 5.5,
+        "y": 5.4
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-01",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-B-01",
+      "position": {
+        "x": 5.5,
+        "y": 6.3
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-02",
+      "catalogId": "amd-mi355x-dlc-8x",
+      "hallId": "hall-a",
+      "tag": "SU01-B-02",
+      "position": {
+        "x": 5.5,
+        "y": 6.9
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-net1",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-B-NET1",
+      "position": {
+        "x": 5.5,
+        "y": 7.5
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "networkRole": "frontend",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-oob03",
+      "catalogId": "network-rack-48u",
+      "hallId": "hall-a",
+      "tag": "SU01-B-OOB03",
+      "position": {
+        "x": 5.5,
+        "y": 8.1
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "networkRole": "oob",
+      "meta": {
+        "suDefinitionId": "su-hall-a",
+        "suInstance": 1
+      }
+    },
+    {
+      "id": "eq-du01-b-shared-sto1",
+      "catalogId": "storage-rack-afa",
+      "hallId": "hall-a",
+      "tag": "SU01-B-SHARED-STO1",
+      "position": {
+        "x": 5.5,
+        "y": 8.7
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-du01-b-shared-mgt2",
+      "catalogId": "mgmt-rack-42u",
+      "hallId": "hall-a",
+      "tag": "SU01-B-SHARED-MGT2",
+      "position": {
+        "x": 5.5,
+        "y": 9.3
+      },
+      "rotationDeg": 270,
+      "blanking": true,
+      "podId": "pod-01",
+      "rowId": "pod-01-b",
+      "waveId": "wave-01",
+      "meta": {
+        "sharedService": true,
+        "suDefinitionId": "su-hall-a",
+        "suShared": true
+      }
+    },
+    {
+      "id": "eq-crah-s01",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-S01",
+      "position": {
+        "x": 4.5,
+        "y": 1.6
+      },
+      "rotationDeg": 0,
+      "blanking": true,
+      "waveId": "wave-01"
+    },
+    {
+      "id": "eq-crah-n01",
+      "catalogId": "crah-generic-400",
+      "hallId": "hall-a",
+      "tag": "CRAH-N01",
+      "position": {
+        "x": 4.5,
+        "y": 13.4
+      },
+      "rotationDeg": 180,
+      "blanking": true,
+      "waveId": "wave-01"
+    }
+  ],
+  "containments": [
+    {
+      "id": "cont-pod-01",
+      "hallId": "hall-a",
+      "kind": "hot-aisle",
+      "rect": {
+        "x": 3.7,
+        "y": 4.8,
+        "w": 1.2,
+        "d": 5.4
+      },
+      "height": 2.3,
+      "roof": true,
+      "endDoors": true,
+      "ductedToPlenum": true,
+      "podId": "pod-01"
+    }
+  ],
+  "trays": [
+    {
+      "id": "tray-pod-01-a",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 2.8,
+          "y": 4.8,
+          "z": 2.9
+        },
+        {
+          "x": 2.8,
+          "y": 9.6,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 7
+    },
+    {
+      "id": "tray-pod-01-b",
+      "hallId": "hall-a",
+      "kind": "row",
+      "points": [
+        {
+          "x": 5.8,
+          "y": 4.8,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 9.6,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 7
+    },
+    {
+      "id": "tray-main-x1",
+      "hallId": "hall-a",
+      "kind": "main",
+      "points": [
+        {
+          "x": 2.65,
+          "y": 10.05,
+          "z": 3.25
+        },
+        {
+          "x": 2.8,
+          "y": 10.05,
+          "z": 3.25
+        },
+        {
+          "x": 5.8,
+          "y": 10.05,
+          "z": 3.25
+        },
+        {
+          "x": 5.95,
+          "y": 10.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.45,
+      "cableCount": 14
+    },
+    {
+      "id": "drop-pod-01-a-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 2.8,
+          "y": 9.6,
+          "z": 2.9
+        },
+        {
+          "x": 2.8,
+          "y": 10.05,
+          "z": 2.9
+        },
+        {
+          "x": 2.8,
+          "y": 10.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 7
+    },
+    {
+      "id": "drop-pod-01-b-main",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 5.8,
+          "y": 9.6,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 10.05,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 10.05,
+          "z": 3.25
+        }
+      ],
+      "widthM": 0.3,
+      "cableCount": 7
+    },
+    {
+      "id": "tray-mgmt-eq-crah-w01",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 4.5,
+          "y": 1.6,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 1.6,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 4.8,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    },
+    {
+      "id": "tray-mgmt-eq-crah-e01",
+      "hallId": "hall-a",
+      "kind": "drop",
+      "points": [
+        {
+          "x": 4.5,
+          "y": 13.4,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 13.4,
+          "z": 2.9
+        },
+        {
+          "x": 5.8,
+          "y": 9.6,
+          "z": 2.9
+        }
+      ],
+      "widthM": 0.15,
+      "cableCount": 1,
+      "carries": [
+        "oob"
+      ]
+    }
+  ],
+  "busways": [
+    {
+      "id": "bus-A-pod-01-a",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 2.98,
+          "y": 4.8,
+          "z": 2.68
+        },
+        {
+          "x": 2.98,
+          "y": 9.6,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 3.1,
+          "y": 6.3,
+          "equipmentId": "eq-du01-a-01"
+        },
+        {
+          "x": 3.1,
+          "y": 6.9,
+          "equipmentId": "eq-du01-a-02"
+        },
+        {
+          "x": 3.1,
+          "y": 7.5,
+          "equipmentId": "eq-du01-a-net1"
+        },
+        {
+          "x": 3.1,
+          "y": 8.1,
+          "equipmentId": "eq-du01-a-fen01"
+        },
+        {
+          "x": 3.1,
+          "y": 8.7,
+          "equipmentId": "eq-du01-a-stn02"
+        },
+        {
+          "x": 3.1,
+          "y": 9.3,
+          "equipmentId": "eq-du01-a-shared-cpu1"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-01-a",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 3.18,
+          "y": 4.8,
+          "z": 2.68
+        },
+        {
+          "x": 3.18,
+          "y": 9.6,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 3.1,
+          "y": 6.3,
+          "equipmentId": "eq-du01-a-01"
+        },
+        {
+          "x": 3.1,
+          "y": 6.9,
+          "equipmentId": "eq-du01-a-02"
+        },
+        {
+          "x": 3.1,
+          "y": 7.5,
+          "equipmentId": "eq-du01-a-net1"
+        },
+        {
+          "x": 3.1,
+          "y": 8.1,
+          "equipmentId": "eq-du01-a-fen01"
+        },
+        {
+          "x": 3.1,
+          "y": 8.7,
+          "equipmentId": "eq-du01-a-stn02"
+        },
+        {
+          "x": 3.1,
+          "y": 9.3,
+          "equipmentId": "eq-du01-a-shared-cpu1"
+        }
+      ]
+    },
+    {
+      "id": "bus-A-pod-01-b",
+      "hallId": "hall-a",
+      "path": "A",
+      "points": [
+        {
+          "x": 5.42,
+          "y": 4.8,
+          "z": 2.68
+        },
+        {
+          "x": 5.42,
+          "y": 9.6,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 5.5,
+          "y": 6.3,
+          "equipmentId": "eq-du01-b-01"
+        },
+        {
+          "x": 5.5,
+          "y": 6.9,
+          "equipmentId": "eq-du01-b-02"
+        },
+        {
+          "x": 5.5,
+          "y": 7.5,
+          "equipmentId": "eq-du01-b-net1"
+        },
+        {
+          "x": 5.5,
+          "y": 8.1,
+          "equipmentId": "eq-du01-b-oob03"
+        },
+        {
+          "x": 5.5,
+          "y": 8.7,
+          "equipmentId": "eq-du01-b-shared-sto1"
+        },
+        {
+          "x": 5.5,
+          "y": 9.3,
+          "equipmentId": "eq-du01-b-shared-mgt2"
+        }
+      ]
+    },
+    {
+      "id": "bus-B-pod-01-b",
+      "hallId": "hall-a",
+      "path": "B",
+      "points": [
+        {
+          "x": 5.62,
+          "y": 4.8,
+          "z": 2.68
+        },
+        {
+          "x": 5.62,
+          "y": 9.6,
+          "z": 2.68
+        }
+      ],
+      "ampacityA": 800,
+      "tapoffs": [
+        {
+          "x": 5.5,
+          "y": 6.3,
+          "equipmentId": "eq-du01-b-01"
+        },
+        {
+          "x": 5.5,
+          "y": 6.9,
+          "equipmentId": "eq-du01-b-02"
+        },
+        {
+          "x": 5.5,
+          "y": 7.5,
+          "equipmentId": "eq-du01-b-net1"
+        },
+        {
+          "x": 5.5,
+          "y": 8.1,
+          "equipmentId": "eq-du01-b-oob03"
+        },
+        {
+          "x": 5.5,
+          "y": 8.7,
+          "equipmentId": "eq-du01-b-shared-sto1"
+        },
+        {
+          "x": 5.5,
+          "y": 9.3,
+          "equipmentId": "eq-du01-b-shared-mgt2"
+        }
+      ]
+    }
+  ],
+  "power": {
+    "distributionVoltageV": 415,
+    "distribution": "busway",
+    "upsRedundancy": "block-redundant",
+    "generatorRedundancy": "N+1",
+    "transformerRedundancy": "2N",
+    "upsCatalogId": "ups-generic-1200",
+    "generatorCatalogId": "genset-2500",
+    "transformerCatalogId": "xfmr-3000",
+    "rppCatalogId": "rpp-800a",
+    "batteryMinutes": 5,
+    "powerFactor": 0.97,
+    "deratingFactor": 0.8,
+    "diversityFactor": 0.9,
+    "mechanicalOnUps": true,
+    "powerSmoothing": "rack-level"
+  },
+  "cooling": {
+    "fwsSupplyC": 30,
+    "fwsReturnC": 40,
+    "tcsSupplyC": 35,
+    "supplyAirC": 24,
+    "cduCatalogId": "cdu-row-l2l-1400",
+    "crahCatalogId": "crah-generic-400",
+    "chillerCatalogId": "chiller-ac-1500",
+    "heatRejection": "hybrid",
+    "cduRedundancy": "N+1",
+    "crahRedundancy": "N+1",
+    "chillerRedundancy": "N+1",
+    "economizer": true,
+    "tcsDeltaTK": 10,
+    "tcsDesignVelocityMs": 1.9,
+    "hydraulics": {
+      "pumpSpeedPct": 46
+    }
+  },
+  "network": {
+    "scaleOut": {
+      "closWiring": {
+        "singleChassis": true,
+        "racksPerLeafGroup": 4
+      },
+      "fabric": "roce-generic-400",
+      "topology": "leaf-spine",
+      "tiers": "auto",
+      "oversubscription": 1,
+      "switchCatalogId": "arista-7804r4-400g",
+      "leafPlacement": "end-of-row",
+      "spinePlacement": "distributed",
+      "accessPlacement": "reference",
+      "separateRoom": false
+    },
+    "frontend": {
+      "enabled": true,
+      "fabric": "ethernet-400",
+      "switchCatalogId": "generic-roce-400",
+      "oversubscription": 2
+    },
+    "storage": {
+      "enabled": true,
+      "fabric": "ethernet-400",
+      "switchCatalogId": "generic-roce-400",
+      "oversubscription": 1
+    },
+    "oob": {
+      "enabled": true,
+      "fabric": "ethernet-1g",
+      "switchCatalogId": "switch-oob-1g-48",
+      "oversubscription": 4
+    },
+    "cabling": {
+      "maxCopperM": 2.5,
+      "allowActiveCopper": true,
+      "slackPerEndM": 1.5,
+      "routeFactor": 1.25,
+      "preferSingleMode": false
+    }
+  },
+  "workloads": [
+    {
+      "id": "wl-reference-inference",
+      "name": "DeepSeek-R1",
+      "kind": "llm-inference",
+      "gpuShare": 1,
+      "presetId": "deepseek-r1",
+      "durationDays": 30,
+      "model": {
+        "name": "DeepSeek-R1",
+        "paramsB": 671,
+        "activeParamsB": 37,
+        "layers": 61,
+        "hiddenSize": 7168,
+        "numHeads": 128,
+        "kvHeads": 128,
+        "vocab": 129280,
+        "ffnHidden": 18432,
+        "moe": {
+          "experts": 256,
+          "topK": 8,
+          "shared": 1,
+          "denseLayers": 3,
+          "expertFfn": 2048,
+          "nodeLimit": 4
+        },
+        "mla": {
+          "dLatent": 512,
+          "dRope": 64
+        },
+        "seqLen": 65536
+      },
+      "inference": {
+        "requestsPerSec": 1,
+        "inputTokens": 2048,
+        "outputTokens": 256,
+        "ttftSloMs": 2000,
+        "tpotSloMs": 50,
+        "weightPrecision": "fp8",
+        "kvPrecision": "fp8",
+        "disaggregated": false,
+        "parallelism": {
+          "tp": 8,
+          "pp": 1,
+          "ep": 8,
+          "cp": 1,
+          "expertMapping": "shared"
+        }
+      }
+    }
+  ],
+  "schedule": {
+    "projectStart": "2026-10-05",
+    "waves": [
+      {
+        "id": "wave-01",
+        "name": "Wave 1",
+        "podIds": [
+          "pod-01"
+        ]
+      }
+    ],
+    "workDaysPerWeek": 6,
+    "hoursPerDay": 10,
+    "crews": {
+      "electrical": 4,
+      "mechanical": 3,
+      "rackAndStack": 2,
+      "cabling": 4,
+      "commissioning": 2
+    },
+    "crewSize": 6
+  },
+  "pricing": {
+    "currency": "USD",
+    "fxKRWPerUSD": 1380,
+    "itemOverrides": {},
+    "cableOverrides": {},
+    "laborUSDPerHour": 85,
+    "shellUSDPerM2": 4500,
+    "contingency": 0.08,
+    "depreciationYears": {
+      "it": 5,
+      "facility": 20
+    }
+  },
+  "notes": [
+    {
+      "id": "gpu-example-basis",
+      "section": "overview",
+      "title": "Accelerator configuration and simulation assumptions",
+      "body": "AMD Instinct MI355X · MI3XX Reference: 256 GPU, 32 servers, 4 compute racks. AMD Instinct MI3XX Reference Design · single switch, modular chassis and scheduled Rail (https://instinct.docs.amd.com/projects/MI3XX-reference/latest/index.html#network-design-examples), checked 2026-12-22. Each modelled SU uses 4 compute racks. Rack placement, services, cooling and workloads are editable. Fabric uses AIDC Studio's port-sizing and routing model. The model does not include every OEM SKU, optic or software feature. DGX H100/B200 capacities omit reserved fabric-management slots when present in a vendor build."
+    },
+    {
+      "id": "reference-hydraulic-basis",
+      "section": "cooling",
+      "title": "Sample CDU operating point",
+      "body": "The water-network study uses a 46% pump speed planning setpoint. Flow, velocity and heat removal are evaluated against the installed rack profile."
+    },
+    {
+      "id": "mi355x-fabric-basis",
+      "section": "overview",
+      "title": "AMD MI3XX network design examples",
+      "body": "1 SU(s) of 32 hosts, 32 hosts on one 7804R4 (400G). One logical 400G port per GPU. Internal chassis stages are not external leaf switches. Power and cooling are planning estimates."
+    },
+    {
+      "id": "gpu-example-storage-basis",
+      "section": "overview",
+      "title": "Storage provisioning scope",
+      "body": "Planning assumption: a 100 TB dataset, two copies, and 4 GB/s of read traffic for each group of up to 576 accelerators. 1 all-flash racks are placed from these inputs, including their power, cooling, costs and ports. The storage fabric carries the planned storage traffic. Adjust the demand for actual datasets, checkpoint traffic and jobs."
+    }
+  ],
+  "planning": {
+    "mode": "reference"
+  },
+  "growth": "single-build",
+  "scalableUnits": [
+    {
+      "id": "su-hall-a",
+      "hallId": "hall-a",
+      "name": "AMD Instinct MI355X · MI3XX Reference",
+      "count": 1,
+      "templateId": "std-eia-liquid-uqd-du",
+      "platformId": "amd-mi355x-dlc-8x",
+      "computeRacks": 4,
+      "basis": "user-defined",
+      "services": {
+        "storage": {
+          "catalogId": "storage-rack-afa",
+          "perUnit": 0,
+          "shared": 1
+        },
+        "cpu": {
+          "catalogId": "cpu-rack-2s-20",
+          "perUnit": 0,
+          "shared": 1
+        },
+        "management": {
+          "catalogId": "mgmt-rack-42u",
+          "perUnit": 0,
+          "shared": 1
+        }
+      },
+      "cooling": {
+        "catalogId": "cdu-row-l2l-1400",
+        "unitsPerSU": "auto"
+      },
+      "network": {
+        "switchCatalogId": "arista-7804r4-400g",
+        "topology": "leaf-spine"
+      }
+    }
+  ]
+}

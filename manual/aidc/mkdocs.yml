@@ -1,0 +1,46 @@
+site_name: AIDC Studio 매뉴얼
+site_url: https://haanjack.github.io/studio/aidc-studio/manual/
+repo_url: https://github.com/haanjack/AIDC-Studio
+docs_dir: docs
+theme:
+  name: material
+  language: ko
+  features:
+  - navigation.footer
+  - search.highlight
+  - search.suggest
+  palette:
+  - scheme: default
+    primary: slate
+    accent: teal
+    toggle:
+      icon: material/weather-night
+      name: 어두운 화면
+  - scheme: slate
+    primary: slate
+    accent: teal
+    toggle:
+      icon: material/weather-sunny
+      name: 밝은 화면
+plugins:
+- search:
+    lang:
+    - en
+    - ko
+markdown_extensions:
+- tables
+- toc
+nav:
+- 처음 읽기: index.md
+- 데이터 홀과 통로: hall.md
+- Compute와 SU 설계: compute.md
+- 소규모 클러스터: small.md
+- MI355X 확장: mi355x.md
+- Helios 확장: helios.md
+- 네트워크와 배선: network.md
+- 전력과 냉각: cooling.md
+- 학습과 네트워크 장애: training.md
+- 추론과 토큰당 에너지: inference.md
+- 증설 검토와 설계 인계: review.md
+- 레퍼런스: reference.md
+- 기술 토론: discussion.md
