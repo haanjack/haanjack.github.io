@@ -4,7 +4,7 @@
 
 AIDC Studio에서는 랙을 옮긴 뒤 같은 모델에서 전력, 냉각과 네트워크를 다시 계산합니다. 이 매뉴얼에서는 빈 홀에서 시작해 랙과 SU를 배치하고, CDU나 스위치를 한 대 멈춰 봅니다. MI355X에서는 512 GPU·2 SU에서 1,024 GPU·4 SU로 늘릴 때 무엇을 다시 확인하는지 살펴봅니다.
 
-[전체 영상 · 3분 43초](https://haanjack.github.io/AIDC-Studio-Media/videos/studio-tour-ko.mp4?v=mi3xx-su32) · [규모별 토폴로지 · 35초](https://haanjack.github.io/AIDC-Studio-Media/videos/scale-ko.mp4?v=mi3xx-su32) · [프로젝트 소개](/studio/aidc-studio/)
+[전체 영상 · 3분 43초](https://haanjack.github.io/AIDC-Studio-Media/videos/studio-tour-ko.mp4?v=mi3xx-su32) · [규모별 토폴로지 · 35초](https://haanjack.github.io/AIDC-Studio-Media/videos/scale-ko.mp4?v=mi3xx-su32) · [프로젝트 소개](/aidc-studio/)
 
 - 배치부터 시작하려면 [데이터 홀과 통로](hall.md)와 [Compute·SU 설계](compute.md)를 읽으세요.
 - GPU 규모와 스위치를 정하려면 [소규모 클러스터](small.md), [MI355X](mi355x.md), [Helios](helios.md) 사례를 참고하세요.
