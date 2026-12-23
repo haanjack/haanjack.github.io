@@ -1,0 +1,155 @@
+---
+layout: default
+---
+{% assign ai_manual = '/aidc-studio/manual/' | relative_url %}
+{% assign ai_images = '/assets/img/aidc/showcase/' | relative_url %}
+{% assign ai_media = 'https://haanjack.github.io/AIDC-Studio-Media/videos/' %}
+{% assign ai_source = 'https://github.com/haanjack/AIDC-Studio' %}
+<link rel="stylesheet" href="{{ '/assets/css/aidc-project.css' | relative_url }}">
+<div class="aidc-showcase" lang="ko">
+  <section class="aidc-hero" aria-labelledby="aidc-title">
+    <div class="aidc-hero-copy">
+      <h1 id="aidc-title">AIDC Studio</h1>
+      <p class="aidc-lead">AI 데이터 홀을 설계하고<br class="aidc-wide-only"> 가동 전에 검토합니다</p>
+      <p class="aidc-intro">GPU 랙과 전력·냉각 설비를 배치하고 네트워크를 연결합니다. 그 설계에 학습·추론 부하를 걸어 증설이나 장비 장애의 영향을 비교하는 오픈소스 도구입니다.</p>
+      <div class="aidc-links">
+        <a class="aidc-button solid" href="{{ ai_source }}/releases/latest">설치 파일</a>
+        <a class="aidc-button outline" href="{{ ai_manual }}">매뉴얼</a>
+        <a class="aidc-textlink" href="{{ ai_source }}">GitHub</a>
+      </div>
+      <p class="aidc-hero-result"><a class="aidc-textlink" href="#aidc-pd-analysis">DeepSeek-R1 처리량·전력 비교</a></p>
+    </div>
+    <figure class="aidc-hero-media">
+      <div class="aidc-player" data-aidc-player>
+        <a class="aidc-poster" href="{{ ai_media }}studio-tour-ko.mp4?v=pd-power-slo">
+          <img src="{{ ai_images }}hall.webp" width="1440" height="810" alt="Helios 랙, 냉각수 배관과 통로 차폐를 배치한 데이터 홀">
+          <span class="aidc-play-label">
+            <span class="aidc-play-icon" aria-hidden="true"></span>
+            <span>전체 영상 <span class="aidc-time">3:47</span></span>
+          </span>
+        </a>
+      </div>
+      <figcaption>앱의 3D 보기에서 본 Helios 데이터 홀. <a href="{{ ai_media }}studio-tour.mp4?v=pd-power-slo" lang="en">English tour · 3:47</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="aidc-section" aria-labelledby="aidc-views-title">
+    <header class="aidc-section-head">
+      <h2 id="aidc-views-title">배치부터 CFD와 워크로드까지 한 모델에서 봅니다</h2>
+      <p>배치를 바꾸면 통로부터 배선, 냉각 여유, 작업 성능까지 같은 모델에서 대조할 수 있습니다.</p>
+    </header>
+    <div class="aidc-views" data-aidc-views>
+      <div class="aidc-view-tabs" data-aidc-tablist hidden aria-label="AIDC Studio의 주요 화면">
+        {% for view in page.views %}
+        <button type="button" id="aidc-tab-{{ view.id }}" aria-controls="aidc-view-{{ view.id }}">{{ view.label }}</button>
+        {% endfor %}
+      </div>
+      {% for view in page.views %}
+      <section id="aidc-view-{{ view.id }}" aria-labelledby="aidc-view-title-{{ view.id }}">
+        <div class="aidc-view"{% if view.id == "workloads" %} id="aidc-pd-analysis"{% endif %}>
+          <figure>
+            <a class="aidc-image-link" href="{{ ai_images }}{{ view.image }}">
+              <img src="{{ ai_images }}{{ view.image }}" width="{{ view.width | default: 1120 }}" height="{{ view.height | default: 630 }}" loading="lazy" decoding="async" alt="{{ view.alt | escape }}">
+            </a>
+            <figcaption>{{ view.caption }}</figcaption>
+          </figure>
+          <div class="aidc-view-copy">
+            <h3 id="aidc-view-title-{{ view.id }}">{{ view.heading }}</h3>
+            <p>{{ view.summary }}</p>
+            {% if view.metrics %}
+            <dl class="aidc-workload-metrics">
+              {% for metric in view.metrics %}
+              <div>
+                <dt>{{ metric.label }}</dt>
+                <dd><strong>{{ metric.value }}</strong><span>{{ metric.comparison }}</span></dd>
+              </div>
+              {% endfor %}
+            </dl>
+            <p class="aidc-case-basis">{{ view.note }}</p>
+            {% endif %}
+            {% assign video_version = view.video_version | default: 'mi3xx-su32' %}
+            <div class="aidc-view-links">
+              <a class="aidc-textlink" href="{{ ai_media }}{{ view.video }}.mp4?v={{ video_version }}">영상 보기 <span>{{ view.time }}</span></a>
+              {% if view.video_en %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.video_en }}.mp4?v={{ video_version }}" lang="en">English video <span>1:02</span></a>{% endif %}
+              <a class="aidc-textlink" href="{{ ai_manual }}{{ view.guide }}/">{{ view.label }} 매뉴얼</a>
+              {% if view.detail %}<a class="aidc-textlink" href="#{{ view.detail }}">해석 사례 보기</a>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% if view.id == 'cooling' %}
+        <section class="aidc-cfd-section" id="aidc-cfd-analysis" aria-labelledby="aidc-cfd-title">
+          <header class="aidc-section-head">
+            <h3 id="aidc-cfd-title">CFD 기류와 수평·수직 온도 단면</h3>
+            <p>1,024 GPU MI355X 데이터 홀의 CFD 결과입니다. 두 온도 단면은 같은 계산을 서로 다른 방향에서 보여줍니다.</p>
+          </header>
+          <div class="aidc-view aidc-airflow">
+            <figure>
+              <a class="aidc-image-link" href="{{ ai_images }}cfd-airflow.webp">
+                <img src="{{ ai_images }}cfd-airflow.webp" width="1120" height="630" loading="lazy" decoding="async" alt="랙 주변의 공기 흐름을 입자로 보여주는 데이터 홀 CFD 화면">
+              </a>
+            </figure>
+            <div class="aidc-view-copy">
+              <h4>3D 기류</h4>
+              <p>랙 사이를 지나가는 공기와 열이 통로 위로 빠져나가는 경로를 확인합니다.</p>
+              <a class="aidc-textlink" href="{{ ai_media }}demo-airflow-en.mp4?v=mi3xx-su32">CFD 기류 영상 보기 <span>영어</span></a>
+            </div>
+          </div>
+          <div class="aidc-cfd">
+            <figure>
+              <a class="aidc-image-link" href="{{ ai_images }}cfd-sections.webp">
+                <img src="{{ ai_images }}cfd-sections.webp" width="800" height="588" loading="lazy" decoding="async" alt="왼쪽은 바닥 위 1.35m의 수평 온도 단면. 오른쪽 위는 점선을 따라 X=4.65m에서 자른 수직 온도 단면, 아래는 같은 위치의 바람 속도 분포">
+              </a>
+              <figcaption>온도 범례 20–45 °C · 공기 속도 범례 0–5 m/s · 그림을 누르면 확대됩니다.</figcaption>
+            </figure>
+            <div class="aidc-cfd-notes">
+              <dl>
+                <div><dt>수평 온도 · 바닥 위 1.35 m</dt><dd>같은 높이에서 랙 열과 통로를 비교합니다. 왼쪽 그림의 흰 점선이 오른쪽 수직 단면의 위치입니다.</dd></div>
+                <div><dt>수직 온도 · X = 4.65 m</dt><dd>절단선을 따라 바닥에서 천장까지 온도가 어떻게 달라지는지 살펴봅니다.</dd></div>
+                <div><dt>공기 속도 · 같은 수직 단면</dt><dd>오른쪽 아래 그림은 공기가 빠르거나 느린 구역을 보여줍니다. 온도 단면과 대조해 보고, 흐르는 방향은 3D 기류 보기에서 확인합니다.</dd></div>
+              </dl>
+              <p>급기 22 °C · 계산 격자 0.30 m · 천장 환기 공간 포함</p>
+              <a class="aidc-textlink" href="{{ ai_manual }}cooling/">냉각·열 검토 매뉴얼</a>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="aidc-section aidc-cases" aria-labelledby="aidc-cases-title">
+    <header class="aidc-section-head">
+      <h2 id="aidc-cases-title">설계가 바뀌면 무엇을 다시 확인할까?</h2>
+      <p>실제 예제 프로젝트에 입력한 조건과 시뮬레이션 결과입니다.</p>
+    </header>
+    <article class="aidc-case">
+      <figure>
+        <a class="aidc-image-link" href="{{ ai_media }}what-if-ko.mp4?v=mi3xx-su32">
+          <img src="{{ ai_images }}expansion.webp" width="1120" height="630" loading="lazy" decoding="async" alt="두 배치 구역으로 확장된 MI355X 랙들과 상부 냉각 배관">
+        </a>
+        <figcaption><a href="{{ ai_media }}what-if-ko.mp4?v=mi3xx-su32">증설과 장애 시나리오 영상</a> · 1분 13초</figcaption>
+      </figure>
+      <div>
+        <h3>MI355X를 512에서 1,024 GPU로 늘리면</h3>
+        <p>AMD MI3XX Rail 예시의 32노드 구성으로 2 SU와 4 SU를 비교합니다. 통로와 냉각수 분기, 스파인 포트가 증설 규모에 맞는지 확인합니다.</p>
+        <p>4 SU의 Rail 0에서 리프 한 대를 멈추면 계산된 업링크 용량은 <strong>60.8 → 45.6 Tb/s</strong>로 줄어듭니다.</p>
+        <a class="aidc-textlink" href="{{ ai_manual }}mi355x/">규모별 설계와 프로젝트 파일</a>
+      </div>
+    </article>
+    <p class="aidc-note">수치는 해당 설계와 워크로드 입력에 대한 계획 단계의 추정값입니다. 실제 장비의 성능과 설비 용량은 현장 조건으로 확인해야 합니다.</p>
+  </section>
+
+  <section class="aidc-section aidc-close" aria-labelledby="aidc-about-title">
+    <div>
+      <h2 id="aidc-about-title">만든 이유</h2>
+      {{ content }}
+    </div>
+    <ul class="aidc-resources">
+      <li><a class="aidc-textlink" href="{{ ai_manual }}">MkDocs 매뉴얼</a><span>데이터 홀, SU, 냉각과 시뮬레이션</span></li>
+      <li><a class="aidc-textlink" href="{{ ai_source }}/tree/main/examples/architecture">예제 프로젝트</a><span>MI355X·Helios 구성과 DeepSeek-R1 비교안</span></li>
+      <li><a class="aidc-textlink" href="{{ ai_source }}">소스 코드</a><span>GitHub에서 개발 내역과 구현 확인</span></li>
+    </ul>
+  </section>
+</div>
+<script defer src="{{ '/assets/js/aidc-project.js' | relative_url }}"></script>
