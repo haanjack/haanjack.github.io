@@ -1,4 +1,3 @@
-body:has(.aidc-showcase) footer.fixed-bottom { position: static; }
 .aidc-showcase {
   --aidc-ink: var(--global-text-color, #172a2d);
   --aidc-muted: #526366;
