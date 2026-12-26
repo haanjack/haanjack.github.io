@@ -10,7 +10,14 @@ layout: default
 
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.studio_alternate %}
+      <div class="studio-title">
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% include studio-language.liquid %}
+      </div>
+    {% else %}
+      <h1 class="post-title">{{ page.title }}</h1>
+    {% endif %}
     <p class="post-description">{{ page.description }}</p>
   </header>
 

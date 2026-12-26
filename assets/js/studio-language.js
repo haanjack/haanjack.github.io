@@ -1,11 +1,8 @@
 (() => {
-  const key = "studio.language";
-  const current = document.documentElement.lang;
-  const links = document.querySelectorAll("a[hreflang]");
-  const other = [...links].find(link => link.hreflang !== current);
-  if (!other) return;
+  const link = document.querySelector("a.studio-language");
+  if (!link) return;
 
-  // Both editions use the same chapter paths and section order. Heading slugs differ.
+  // Translated chapters share section order, but their heading slugs differ.
   const headings = [...document.querySelectorAll(".md-content article h2")];
   const section = /^#section-(\d+)$/.exec(location.hash);
   const heading = section && headings[Number(section[1])];
@@ -14,35 +11,26 @@
     window.addEventListener("load", () => heading.scrollIntoView(), { once: true });
   }
 
-  function destination(link) {
-    const url = new URL(link.href);
-    const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+  function syncLink() {
+    const panel = document.querySelector('.aidc-showcase [role="tabpanel"]:not([hidden])');
+    const target = document.getElementById(decodeURI(location.hash.slice(1)));
     if (panel) {
-      const target = document.getElementById(location.hash.slice(1));
-      url.hash = target && panel.contains(target) ? target.id : panel.id;
+      link.hash = target && panel.contains(target) ? target.id : panel.id;
     } else if (headings.length) {
-      const index = headings.findLastIndex(h => h.getBoundingClientRect().top <= 100);
-      if (index >= 0) url.hash = "section-" + index;
+      const visible = headings.findLastIndex(h => h.getBoundingClientRect().top <= 100);
+      const index = visible >= 0 ? visible : headings.indexOf(target);
+      link.hash = index >= 0 ? "section-" + index : "";
     }
-    return url;
   }
 
-  // Material also handles language links. Resolve the translated section before it navigates.
-  window.addEventListener("click", event => {
-    const link = event.target.closest("a[hreflang]");
-    if (!link || ![...links].includes(link)) return;
-    try {
-      localStorage.setItem(key, link.hreflang);
-    } catch { /* Storage may be disabled. */ }
+  // Resolve the section before Material handles language navigation.
+  link.addEventListener("click", event => {
+    syncLink();
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     event.stopPropagation();
-    if (link === other) location.assign(destination(link));
-  }, true);
-  // Honor explicit English URLs and deep links. Restore a preference on Korean entry pages.
-  if (current === "ko" && !location.hash && !location.search) {
-    try {
-      if (localStorage.getItem(key) === "en") location.replace(other.href);
-    } catch { /* Storage may be disabled. */ }
-  }
+    location.assign(link.href);
+  });
+  link.addEventListener("focus", syncLink);
+  link.addEventListener("pointerenter", syncLink);
 })();

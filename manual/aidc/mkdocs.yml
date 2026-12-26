@@ -4,6 +4,7 @@ repo_url: https://github.com/haanjack/AIDC-Studio
 docs_dir: docs
 theme:
   name: material
+  custom_dir: overrides
   language: ko
   features:
   - navigation.footer
@@ -68,3 +69,5 @@ hooks:
   - language.py
 extra_javascript:
   - /assets/js/studio-language.js
+extra_css:
+  - /assets/css/studio-language.css

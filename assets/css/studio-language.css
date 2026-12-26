@@ -1,0 +1,22 @@
+.studio-title {
+  display: flex;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+}
+
+.studio-title a.studio-language,
+.md-typeset a.studio-language {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.aidc-showcase a.studio-language { color: var(--aidc-accent); }
+
+.md-typeset a.studio-language {
+  float: right;
+  margin: .3rem 0 .25rem .8rem;
+}

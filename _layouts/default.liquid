@@ -3,6 +3,7 @@
   <!-- Head -->
   <head>
     {% if page.studio_alternate %}
+      <link rel="stylesheet" href="{{ '/assets/css/studio-language.css' | relative_url }}">
       <script defer src="{{ '/assets/js/studio-language.js' | relative_url }}"></script>
     {% endif %}
     {% if page.redirect %}

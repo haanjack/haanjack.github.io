@@ -1,0 +1,5 @@
+{% if page.lang == 'en' %}
+  <a class="studio-language" href="{{ page.studio_alternate | relative_url }}" hreflang="ko" lang="ko">한국어</a>
+{% else %}
+  <a class="studio-language" href="{{ page.studio_alternate | relative_url }}" hreflang="en" lang="en">English</a>
+{% endif %}

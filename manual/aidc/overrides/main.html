@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if page %}
+    {% for alt in config.extra.alternate if alt.lang != config.theme.language %}
+      <a class="studio-language" href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}">{{ alt.name }}</a>
+    {% endfor %}
+  {% endif %}
+  {{ super() }}
+{% endblock %}
