@@ -10,14 +10,14 @@ layout: default
   <section class="aidc-hero" aria-labelledby="aidc-title">
     <div class="aidc-hero-copy">
       <h1 id="aidc-title">AIDC Studio</h1>
-      <p class="aidc-lead">AI 데이터 홀을 설계하고<br class="aidc-wide-only"> 가동 전에 검토합니다</p>
-      <p class="aidc-intro">GPU 랙과 전력·냉각 설비를 배치하고 네트워크를 연결합니다. 그 설계에 학습·추론 부하를 걸어 증설이나 장비 장애의 영향을 비교하는 오픈소스 도구입니다.</p>
+      <p class="aidc-lead">AI 데이터 홀 설계부터<br class="aidc-wide-only"> 토큰 생산량 예측까지</p>
+      <p class="aidc-intro">전력 한도가 정해진 데이터 홀에서 초당 몇 개의 토큰을 만들 수 있을까요? AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 부하를 걸어 성능과 소비전력을 추정하는 오픈소스 데스크톱 앱입니다.</p>
       <div class="aidc-links">
         <a class="aidc-button solid" href="{{ ai_source }}/releases/latest">설치 파일</a>
         <a class="aidc-button outline" href="{{ ai_manual }}">매뉴얼</a>
         <a class="aidc-textlink" href="{{ ai_source }}">GitHub</a>
       </div>
-      <p class="aidc-hero-result"><a class="aidc-textlink" href="#aidc-pd-analysis">DeepSeek-R1 처리량·전력 비교</a></p>
+      <p class="aidc-hero-result"><a class="aidc-textlink" href="#aidc-pd-analysis">DeepSeek-R1 예시 · 같은 피크 전력에서 출력 34.4% 증가</a></p>
     </div>
     <figure class="aidc-hero-media">
       <div class="aidc-player" data-aidc-player>
@@ -35,8 +35,8 @@ layout: default
 
   <section class="aidc-section" aria-labelledby="aidc-views-title">
     <header class="aidc-section-head">
-      <h2 id="aidc-views-title">배치부터 CFD와 워크로드까지 한 모델에서 봅니다</h2>
-      <p>배치를 바꾸면 통로부터 배선, 냉각 여유, 작업 성능까지 같은 모델에서 대조할 수 있습니다.</p>
+      <h2 id="aidc-views-title">한 데이터 홀에서 검토할 네 가지 질문</h2>
+      <p>항목을 선택하면 실제 앱 화면과 해당 조건을 다룬 영상, 매뉴얼을 볼 수 있습니다.</p>
     </header>
     <div class="aidc-views" data-aidc-views>
       <div class="aidc-view-tabs" data-aidc-tablist hidden aria-label="AIDC Studio의 주요 화면">
@@ -120,8 +120,8 @@ layout: default
 
   <section class="aidc-section aidc-cases" aria-labelledby="aidc-cases-title">
     <header class="aidc-section-head">
-      <h2 id="aidc-cases-title">설계가 바뀌면 무엇을 다시 확인할까?</h2>
-      <p>실제 예제 프로젝트에 입력한 조건과 시뮬레이션 결과입니다.</p>
+      <h2 id="aidc-cases-title">MI355X 증설 전후의 네트워크 여유</h2>
+      <p>랙을 놓을 자리가 충분해도 스위치 한 대를 교체하는 동안 학습을 계속할 수 있을지는 별도로 확인해야 합니다.</p>
     </header>
     <article class="aidc-case">
       <figure>
@@ -132,8 +132,8 @@ layout: default
       </figure>
       <div>
         <h3>MI355X를 512에서 1,024 GPU로 늘리면</h3>
-        <p>AMD MI3XX Rail 예시의 32노드 구성으로 2 SU와 4 SU를 비교합니다. 통로와 냉각수 분기, 스파인 포트가 증설 규모에 맞는지 확인합니다.</p>
-        <p>4 SU의 Rail 0에서 리프 한 대를 멈추면 계산된 업링크 용량은 <strong>60.8 → 45.6 Tb/s</strong>로 줄어듭니다.</p>
+        <p>이 예시에서는 노드 32대에 GPU를 8개씩 장착해 1 SU를 구성합니다. 2 SU에서 4 SU로 늘리면 노드는 64대에서 128대로 늘어납니다.</p>
+        <p>4 SU의 Rail 0에서 리프 한 대를 멈추면 계산된 업링크 용량은 <strong>60.8 → 45.6 Tb/s</strong>로 25% 줄어듭니다. 학습 처리량이 얼마나 줄었는지는 같은 작업의 스텝 시간으로 확인합니다.</p>
         <a class="aidc-textlink" href="{{ ai_manual }}mi355x/">규모별 설계와 프로젝트 파일</a>
       </div>
     </article>
@@ -142,11 +142,13 @@ layout: default
 
   <section class="aidc-section aidc-close" aria-labelledby="aidc-about-title">
     <div>
-      <h2 id="aidc-about-title">만든 이유</h2>
+      <h2 id="aidc-about-title">예시 프로젝트로 시작하기</h2>
       {{ content }}
     </div>
     <ul class="aidc-resources">
-      <li><a class="aidc-textlink" href="{{ ai_manual }}">MkDocs 매뉴얼</a><span>데이터 홀, SU, 냉각과 시뮬레이션</span></li>
+      <li><a class="aidc-textlink" href="{{ ai_manual }}">사용 매뉴얼</a><span>데이터 홀, SU, 냉각과 시뮬레이션</span></li>
+      <li><a class="aidc-textlink" href="{{ ai_manual }}desktop/">데스크톱 시작하기</a><span>설치, 평면도 미리보기와 파일 공유</span></li>
+      <li><a class="aidc-textlink" href="{{ ai_manual }}assistant/">AI 도우미와 MCP</a><span>변경안 검토와 읽기 전용 공유</span></li>
       <li><a class="aidc-textlink" href="{{ ai_source }}/tree/main/examples/architecture">예제 프로젝트</a><span>MI355X·Helios 구성과 DeepSeek-R1 비교안</span></li>
       <li><a class="aidc-textlink" href="{{ ai_source }}">소스 코드</a><span>GitHub에서 개발 내역과 구현 확인</span></li>
     </ul>
