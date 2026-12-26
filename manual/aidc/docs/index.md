@@ -2,7 +2,7 @@
 
 MI355X GPU 512개가 들어 있는 홀에 512개를 더 설치한다고 가정해 봅시다. 새 랙이 평면도에 들어가더라도 냉각수 분기나 스위치 포트가 먼저 부족해질 수 있습니다. 반대로 목적이 추론 처리량을 높이는 일이라면 장비를 주문하기 전에 현재 GPU의 배분부터 바꿔 볼 수 있습니다.
 
-**데스크톱 0.1.21** · [설치와 프로젝트 열기](desktop.md) · [전체 영상 3분 47초](https://haanjack.github.io/AIDC-Studio-Media/videos/studio-tour-ko.mp4?v=pd-power-slo) · [프로젝트 소개](/aidc-studio/)
+**데스크톱 0.1.21** · [설치와 프로젝트 열기](desktop.md) · [프로젝트 소개](/aidc-studio/)
 
 ## 증설안을 검토하는 순서
 

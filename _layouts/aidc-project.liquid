@@ -3,7 +3,6 @@ layout: default
 ---
 {% assign ai_manual = '/aidc-studio/manual/' | relative_url %}
 {% assign ai_images = '/assets/img/aidc/showcase/' | relative_url %}
-{% assign ai_media = 'https://haanjack.github.io/AIDC-Studio-Media/videos/' %}
 {% assign ai_source = 'https://github.com/haanjack/AIDC-Studio' %}
 <link rel="stylesheet" href="{{ '/assets/css/aidc-project.css' | relative_url }}">
 <div class="aidc-showcase" lang="ko">
@@ -15,27 +14,22 @@ layout: default
       <div class="aidc-links">
         <a class="aidc-button solid" href="{{ ai_source }}/releases/latest">설치 파일</a>
         <a class="aidc-button outline" href="{{ ai_manual }}">매뉴얼</a>
+        <a class="aidc-textlink" href="{{ ai_source }}/tree/main/examples/architecture">예시 프로젝트</a>
         <a class="aidc-textlink" href="{{ ai_source }}">GitHub</a>
       </div>
       <p class="aidc-hero-result"><a class="aidc-textlink" href="#aidc-pd-analysis">DeepSeek-R1 예시 · 같은 피크 전력에서 출력 34.4% 증가</a></p>
     </div>
     <figure class="aidc-hero-media">
-      <div class="aidc-player" data-aidc-player>
-        <a class="aidc-poster" href="{{ ai_media }}studio-tour-ko.mp4?v=pd-power-slo">
-          <img src="{{ ai_images }}hall.webp" width="1440" height="810" alt="Helios 랙, 냉각수 배관과 통로 차폐를 배치한 데이터 홀">
-          <span class="aidc-play-label">
-            <span class="aidc-play-icon" aria-hidden="true"></span>
-            <span>전체 영상 <span class="aidc-time">3:47</span></span>
-          </span>
-        </a>
-      </div>
-      <figcaption>앱의 3D 보기에서 본 Helios 데이터 홀. <a href="{{ ai_media }}studio-tour.mp4?v=pd-power-slo" lang="en">English tour · 3:47</a></figcaption>
+      <a class="aidc-image-link" href="{{ ai_images }}hall.webp">
+        <img src="{{ ai_images }}hall.webp" width="1440" height="810" alt="Helios 랙, 냉각수 배관과 통로 차폐를 배치한 데이터 홀">
+      </a>
+      <figcaption>앱의 3D 보기에서 본 Helios 데이터 홀 · 그림을 누르면 확대됩니다.</figcaption>
     </figure>
   </section>
 
   <section class="aidc-section" aria-labelledby="aidc-views-title">
     <header class="aidc-section-head">
-      <h2 id="aidc-views-title">한 데이터 홀에서 검토할 다섯 가지 질문</h2>
+      <h2 id="aidc-views-title">데이터 홀 설계와 시뮬레이션</h2>
       <p>평상시의 설계와 성능은 랙·배치부터 워크로드까지 살펴보고, 장비를 정지하고 복구할 때의 변화는 What-if에서 확인하세요.</p>
     </header>
     <div class="aidc-views" data-aidc-views>
@@ -49,13 +43,10 @@ layout: default
         {% if view.id == "workloads" %}
         <div class="aidc-view" id="aidc-interactivity">
           <figure>
-            <div class="aidc-player" data-aidc-player="워크로드와 전력 · 한국어 자막">
-              <a class="aidc-poster" href="{{ ai_media }}{{ view.video }}.mp4?v={{ view.video_version }}">
-                <img src="{{ ai_manual }}assets/curve.jpg" width="1920" height="1080" loading="lazy" alt="가로축은 사용자당 생성 속도, 세로축은 전체 출력 처리량인 DeepSeek-R1의 통합형과 P/D 분리형 비교 곡선">
-                <span class="aidc-play-label"><span class="aidc-play-icon" aria-hidden="true"></span><span>워크로드와 전력 <span class="aidc-time">{{ view.time }}</span></span></span>
-              </a>
-            </div>
-            <figcaption>동시 요청 수에 따른 사용자당 생성 속도와 전체 출력 처리량 · <a href="{{ ai_manual }}assets/curve.jpg">그래프 확대</a></figcaption>
+            <a class="aidc-image-link" href="{{ ai_manual }}assets/curve.jpg">
+              <img src="{{ ai_manual }}assets/curve.jpg" width="1920" height="1080" loading="lazy" alt="가로축은 사용자당 생성 속도, 세로축은 전체 출력 처리량인 DeepSeek-R1의 통합형과 P/D 분리형 비교 곡선">
+            </a>
+            <figcaption>동시 요청 수에 따른 사용자당 생성 속도와 전체 출력 처리량</figcaption>
           </figure>
           <div class="aidc-view-copy">
             <h3 id="aidc-view-title-workloads">사용자 한 명의 응답 속도를 지키면서 전체 출력을 얼마나 높일 수 있을까?</h3>
@@ -88,16 +79,29 @@ layout: default
             </dl>
             {% endif %}
             {% if view.note %}<p class="aidc-case-basis">{{ view.note }}</p>{% endif %}
-            {% assign video_version = view.video_version | default: 'mi3xx-su32' %}
             <div class="aidc-view-links">
-              {% unless view.id == "workloads" %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.video }}.mp4?v={{ video_version }}">{{ view.video_label | default: "영상 보기" }} <span>{{ view.time }}</span></a>{% endunless %}
-              {% if view.extra_video %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.extra_video }}.mp4?v={{ video_version }}">{{ view.extra_label }} <span>{{ view.extra_time }}</span></a>{% endif %}
-              {% if view.video_en %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.video_en }}.mp4?v={{ video_version }}" lang="en">English video <span>1:02</span></a>{% endif %}
               <a class="aidc-textlink" href="{{ ai_manual }}{{ view.guide }}/">{{ view.label }} 매뉴얼</a>
               {% if view.detail %}<a class="aidc-textlink" href="#{{ view.detail }}">해석 사례 보기</a>{% endif %}
             </div>
           </div>
         </div>
+        {% if view.second %}
+        {% assign item = view.second %}
+        {% assign base = ai_manual | append: "assets/" %}
+        {% if view.id == "what-if" %}{% assign base = ai_images %}{% endif %}
+        <div class="aidc-view">
+          <figure>
+            <a class="aidc-image-link" href="{{ base }}{{ item.image }}">
+              <img src="{{ base }}{{ item.image }}" width="{{ item.width | default: 1920 }}" height="{{ item.height | default: 1080 }}" loading="lazy" alt="{{ item.caption | escape }}">
+            </a>
+            <figcaption>{{ item.caption }}</figcaption>
+          </figure>
+          <div class="aidc-view-copy">
+            <h3>{{ item.heading }}</h3>
+            <p>{{ item.summary }}</p>
+          </div>
+        </div>
+        {% endif %}
         {% if view.id == 'cooling' %}
         <section class="aidc-cfd-section" id="aidc-cfd-analysis" aria-labelledby="aidc-cfd-title">
           <header class="aidc-section-head">
@@ -113,7 +117,6 @@ layout: default
             <div class="aidc-view-copy">
               <h4>3D 기류</h4>
               <p>랙 사이를 지나가는 공기와 열이 통로 위로 빠져나가는 경로를 확인합니다.</p>
-              <a class="aidc-textlink" href="{{ ai_media }}demo-airflow-en.mp4?v=mi3xx-su32">CFD 기류 영상 보기 <span>영어</span></a>
             </div>
           </div>
           <div class="aidc-cfd">
@@ -144,9 +147,8 @@ layout: default
             <figcaption>CDU 한 대가 멈춘 동안 가용 GPU가 128개에서 64개로 줄고 복구 후 다시 늘어나는 예시</figcaption>
           </figure>
           <div class="aidc-view-copy">
-            <h3>서버 랙이나 CDU 한 대가 멈추면 남은 GPU로 작업을 배치할 수 있을까?</h3>
-            <p><strong>컴퓨트 랙 정지</strong> · 워크로드 배치 리허설에서 서버가 들어 있는 랙 하나를 제외합니다. 남은 GPU 수와 함께 같은 랙이나 SU 안에 복제본을 배치할 수 있는지 확인합니다.</p>
-            <p><strong>CDU 정지</strong> · 냉각수 분배 장치 한 대를 멈추고 가용 GPU 수와 냉각수 온도를 시간순으로 살핍니다. 배관망 해석에서는 남은 장치로 각 랙에 필요한 유량을 보낼 수 있는지 확인합니다.</p>
+            <h3>CDU가 멈추면 몇 대의 GPU를 계속 쓸 수 있을까?</h3>
+            <p>냉각수 분배 장치 한 대를 멈추고 가용 GPU 수와 냉각수 온도를 시간순으로 살핍니다. 배관망 해석에서는 남은 장치로 각 랙에 필요한 유량을 보낼 수 있는지 확인합니다.</p>
             <div class="aidc-view-links">
               <a class="aidc-textlink" href="{{ ai_manual }}review/">정지와 복구 시나리오</a>
               <a class="aidc-textlink" href="{{ ai_manual }}cooling/">랙별 유량 확인</a>
@@ -160,18 +162,5 @@ layout: default
     <p class="aidc-note">화면의 수치는 예시 설계와 워크로드를 바탕으로 계산한 계획 단계의 추정값입니다.</p>
   </section>
 
-  <section class="aidc-section aidc-close" aria-labelledby="aidc-about-title">
-    <div>
-      <h2 id="aidc-about-title">예시 프로젝트로 시작하기</h2>
-      {{ content }}
-    </div>
-    <ul class="aidc-resources">
-      <li><a class="aidc-textlink" href="{{ ai_manual }}">사용 매뉴얼</a><span>데이터 홀, SU, 냉각과 시뮬레이션</span></li>
-      <li><a class="aidc-textlink" href="{{ ai_manual }}desktop/">데스크톱 시작하기</a><span>설치, 평면도 미리보기와 파일 공유</span></li>
-      <li><a class="aidc-textlink" href="{{ ai_manual }}assistant/">AI 도우미와 MCP</a><span>변경안 검토와 읽기 전용 공유</span></li>
-      <li><a class="aidc-textlink" href="{{ ai_source }}/tree/main/examples/architecture">예제 프로젝트</a><span>MI355X·Helios 구성과 DeepSeek-R1 비교안</span></li>
-      <li><a class="aidc-textlink" href="{{ ai_source }}">소스 코드</a><span>GitHub에서 개발 내역과 구현 확인</span></li>
-    </ul>
-  </section>
 </div>
 <script defer src="{{ '/assets/js/aidc-project.js' | relative_url }}"></script>
