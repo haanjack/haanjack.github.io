@@ -1,0 +1,59 @@
+INHERIT: mkdocs.yml
+site_name: AIDC Studio manual
+site_url: https://haanjack.github.io/en/aidc-studio/manual/
+docs_dir: en
+theme:
+  language: en
+  palette:
+    - scheme: default
+      primary: slate
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: slate
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+plugins:
+  - search:
+      lang: en
+hooks:
+  - language.py
+  - shared_references.py
+nav:
+  - Getting started:
+      - Installation and overview: index.md
+      - Project management: desktop.md
+      - Design review workflow: workflow.md
+      - Comparison and handover: review.md
+      - Drawing export: drawings.md
+  - Layout:
+      - Halls and aisles: hall.md
+      - Compute and SUs: compute.md
+      - Small clusters: small.md
+      - Scaling MI355X: mi355x.md
+      - Scaling Helios: helios.md
+  - Power:
+      - Power budget and distribution: power.md
+  - Cooling:
+      - Liquid cooling and airflow: cooling.md
+  - Network:
+      - Rail design and cabling: network.md
+  - Workloads:
+      - Training and inference: workload.md
+      - P/D configuration and energy: inference.md
+  - Resilience:
+      - Power, cooling and server outages: resilience.md
+      - Network failures during training: training.md
+  - AI tools:
+      - Design assistant: assistant.md
+      - Local models and APIs: ai-connection.md
+      - MCP sharing and queries: mcp.md
+  - Reference:
+      - Project files and units: reference.md
+      - Standards: standards.md
+      - Technical references: sources.md
+      - Software and assets: software.md

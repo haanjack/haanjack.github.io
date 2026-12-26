@@ -64,3 +64,7 @@ nav:
   - 설계 규격과 해석 근거: standards.md
   - 기술 문서와 비교 자료: sources.md
   - 오픈소스와 외부 자산: software.md
+hooks:
+  - language.py
+extra_javascript:
+  - /assets/js/studio-language.js

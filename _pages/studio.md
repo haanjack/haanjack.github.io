@@ -3,6 +3,7 @@ layout: page
 title: Studio
 description: AI 엔지니어로 일하면서 직접 써 보고 싶은 도구와 서비스를 만들고 있습니다.
 lang: ko
+studio_alternate: /en/studio/
 permalink: /studio/
 nav: true
 nav_order: 4
@@ -26,20 +27,5 @@ _styles: |
   }
 ---
 
-<div class="projects studio-index">
-  <div class="row">
-    {% for project in page.studio_entries %}
-      <div class="col-12 col-md-6 mb-4">
-        <a href="{{ project.url | relative_url }}" class="d-block h-100">
-          <div class="card h-100 hoverable">
-            <img class="card-img-top studio-preview" src="{{ project.img | relative_url }}" alt="{{ project.alt | escape }}">
-            <div class="card-body">
-              <h2 class="card-title">{{ project.title }}</h2>
-              <p class="card-text">{{ project.description }}</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    {% endfor %}
-  </div>
-</div>
+
+{% include studio-cards.liquid %}

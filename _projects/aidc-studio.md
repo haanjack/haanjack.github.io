@@ -3,10 +3,23 @@ layout: aidc-project
 title: AIDC Studio
 description: GPU 랙 배치부터 추론 처리량까지, AI 데이터 홀의 전력·냉각·네트워크를 검토하는 오픈소스 데스크톱 앱
 lang: ko
+studio_alternate: /en/aidc-studio/
 permalink: /aidc-studio/
 importance: 2
 img: /assets/img/aidc/showcase/hall.webp
 og_image: /assets/img/aidc/showcase/hall.webp
+lead: 'AI 데이터 홀 설계부터<br class="aidc-wide-only"> 토큰 생산량 예측까지'
+intro: 'AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 성능과 소비전력을 추정하는 오픈소스 데스크톱 앱입니다. 수전 한도에서 설치 가능한 GPU 수를 산정하고, 주어진 전력 안에서 출력 토큰을 가장 많이 생성하는 구성을 비교합니다.'
+download: '설치 파일'
+manual: '매뉴얼'
+examples: '예시 프로젝트'
+result: DeepSeek-R1 예시 · 같은 피크 전력에서 출력 34.4% 증가
+hall_alt: 'Helios 랙, 냉각수 배관과 통로 차폐를 배치한 데이터 홀'
+hall_caption: '앱의 3D 보기에서 본 Helios 데이터 홀 · 그림을 누르면 확대됩니다.'
+heading: '데이터 홀 설계와 시뮬레이션'
+summary: 'MI355X 데이터 홀에 GPU 512개를 배치한 사례입니다. 전력과 냉각 용량을 검토하고, 네트워크 구성과 서버 장애가 출력 처리량에 어떤 영향을 주는지 살펴봅니다.'
+tabs: 'AIDC Studio의 주요 화면'
+footnote: '화면의 수치는 예시 설계와 워크로드를 바탕으로 계산한 계획 단계의 추정값입니다.'
 views:
   - id: layout
     label: 배치

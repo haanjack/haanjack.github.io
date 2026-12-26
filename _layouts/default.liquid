@@ -1,7 +1,10 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{% if page.studio_alternate %}{{ page.lang }}{% else %}{{ site.lang }}{% endif %}">
   <!-- Head -->
   <head>
+    {% if page.studio_alternate %}
+      <script defer src="{{ '/assets/js/studio-language.js' | relative_url }}"></script>
+    {% endif %}
     {% if page.redirect %}
       {% if page.redirect == true %}
         {% assign redirect = site.baseurl | append: '/' %}

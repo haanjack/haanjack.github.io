@@ -110,6 +110,9 @@
                     {%- assign url = '/blog/' -%}
                   {%- else -%}
                     {%- assign url = p.url -%}
+                    {%- if page.studio_alternate and page.lang == 'en' and p.permalink == '/studio/' -%}
+                      {%- assign url = '/en/studio/' -%}
+                    {%- endif -%}
                   {%- endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
                     {{- p.title }}
@@ -121,6 +124,15 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if page.studio_alternate %}
+            <li class="nav-item">
+              {% if page.lang == 'en' %}
+                <a class="nav-link" href="{{ page.studio_alternate | relative_url }}" hreflang="ko" lang="ko">한국어</a>
+              {% else %}
+                <a class="nav-link" href="{{ page.studio_alternate | relative_url }}" hreflang="en" lang="en">English</a>
+              {% endif %}
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

@@ -66,6 +66,8 @@ jobs:
           JEKYLL_ENV: production
       - name: Build AIDC Studio manual
         run: mkdocs build --strict --config-file manual/aidc/mkdocs.yml --site-dir "$PWD/_site/aidc-studio/manual"
+      - name: Build English AIDC Studio manual
+        run: mkdocs build --strict --config-file manual/aidc/mkdocs.en.yml --site-dir "$PWD/_site/en/aidc-studio/manual"
       - name: Add redirects for the previous AIDC Studio URLs
         run: python manual/aidc/build_redirects.py _site
       - name: Upload artifact
