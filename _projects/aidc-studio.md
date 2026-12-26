@@ -31,14 +31,18 @@ views:
     detail: aidc-cfd-analysis
   - id: network
     label: 네트워크
-    heading: 리프 한 대가 멈추면 어느 서버가 영향을 받을까?
-    summary: Pod 안의 SU를 더블클릭하면 서버와 스위치 사이의 배선이 펼쳐집니다. Rail 하나를 골라 포트를 추적하고, 학습 도중 스위치나 케이블, NIC에 장애를 넣어 대역폭과 학습 스텝 시간이 각각 얼마나 달라지는지 봅니다.
+    heading: Rail 최적화 토폴로지에서 서버는 어떻게 연결될까?
+    summary: 서버마다 같은 순번의 NIC를 같은 Rail에 묶는 Rail-optimized topology를 구성합니다. Pod에서 SU를 더블클릭해 전체 배선을 펼치고, Rail 하나를 선택해 리프별 서버 수와 포트 점유를 비교합니다.
     image: topology.webp
     alt: MI355X의 Rail 0에서 한 SU 내부의 서버 연결과 리프 포트 배열을 펼친 화면
     caption: Rail 0을 선택해 SU 내부의 서버 링크와 업링크를 펼친 화면
     video: rail-topology-ko
     time: 36초
     guide: network
+    note: MI355X 4 SU 예시에서는 Rail마다 서버 128대가 리프 4대에 32대씩 연결됩니다. 경로 시험에서 서로 다른 SU의 서버를 고르면 공용 스파인을 거치는 경로와 양 끝 포트를 확인할 수 있습니다.
+    extra_video: network-ko
+    extra_label: 포트와 배선 추적
+    extra_time: 1분 9초
   - id: workloads
     label: 워크로드
     heading: 피크 140 kW 안에서 초당 몇 토큰까지 만들 수 있을까?
@@ -61,8 +65,25 @@ views:
     video_version: pd-power-slo
     time: 1분 2초
     guide: inference
+  - id: what-if
+    label: What-if
+    heading: 장애가 발생해도 학습을 이어갈 수 있을까?
+    summary: MI355X 4 SU에서 학습을 재생하며 리프 스위치, 케이블, 서버 NIC를 하나씩 정지하고 복구합니다. Rail 전체의 대역폭과 학습에 참여한 서버의 통신 용량을 나란히 보면 어느 장애가 스텝 시간을 늘렸는지 알 수 있습니다.
+    image: failure.jpg
+    width: 1920
+    height: 1080
+    alt: 학습 중 케이블과 서버 NIC 장애를 재생하며 Rail별 대역폭과 기준 대비 학습 처리량을 비교하는 화면
+    caption: 케이블과 서버 NIC 장애를 재생한 시점의 Rail별 잔여 용량과 학습 처리량
+    note: 이 구성에서 Rail 0의 리프 한 대를 정지하면 업링크 용량은 60.8에서 45.6 Tb/s로 25% 줄어듭니다. 학습 처리량의 감소율은 작업에 참여한 서버와 통신 경로에 따라 달라집니다.
+    video: network-fault-replay-ko
+    time: 21초
+    video_label: 케이블·NIC 장애
+    extra_video: what-if-ko
+    extra_label: 증설과 리프 정지
+    extra_time: 1분 13초
+    guide: training
 ---
 
-시작 화면에서 **예시 프로젝트**를 열고 MI355X 512 GPU 구성을 선택하세요. 랙 위치를 확인한 뒤 1,024 GPU 예시와 비교하면 증설에 필요한 통로와 배관, 스위치 포트가 어떻게 달라지는지 볼 수 있습니다.
+시작 화면에서 **예시 프로젝트**를 열고 GPU와 규모를 선택하세요. 한 랙의 포트 배선부터 여러 SU가 공유하는 네트워크까지 살펴볼 수 있습니다.
 
 Windows, macOS, Linux에서 실행합니다. 동료에게는 프로젝트 JSON 파일을 전달하세요. 앱 안에서 자연어로 변경안을 검토하거나 MCP로 선택한 설계와 해석 결과를 공유할 수 있습니다.

@@ -35,8 +35,8 @@ layout: default
 
   <section class="aidc-section" aria-labelledby="aidc-views-title">
     <header class="aidc-section-head">
-      <h2 id="aidc-views-title">한 데이터 홀에서 검토할 네 가지 질문</h2>
-      <p>항목을 선택하면 실제 앱 화면과 해당 조건을 다룬 영상, 매뉴얼을 볼 수 있습니다.</p>
+      <h2 id="aidc-views-title">한 데이터 홀에서 검토할 다섯 가지 질문</h2>
+      <p>평상시의 설계와 성능은 랙·배치부터 워크로드까지 살펴보고, 장비를 정지하고 복구할 때의 변화는 What-if에서 확인하세요.</p>
     </header>
     <div class="aidc-views" data-aidc-views>
       <div class="aidc-view-tabs" data-aidc-tablist hidden aria-label="AIDC Studio의 주요 화면">
@@ -46,15 +46,36 @@ layout: default
       </div>
       {% for view in page.views %}
       <section id="aidc-view-{{ view.id }}" aria-labelledby="aidc-view-title-{{ view.id }}">
+        {% if view.id == "workloads" %}
+        <div class="aidc-view" id="aidc-interactivity">
+          <figure>
+            <div class="aidc-player" data-aidc-player="워크로드와 전력 · 한국어 자막">
+              <a class="aidc-poster" href="{{ ai_media }}{{ view.video }}.mp4?v={{ view.video_version }}">
+                <img src="{{ ai_manual }}assets/curve.jpg" width="1920" height="1080" loading="lazy" alt="가로축은 사용자당 생성 속도, 세로축은 전체 출력 처리량인 DeepSeek-R1의 통합형과 P/D 분리형 비교 곡선">
+                <span class="aidc-play-label"><span class="aidc-play-icon" aria-hidden="true"></span><span>워크로드와 전력 <span class="aidc-time">{{ view.time }}</span></span></span>
+              </a>
+            </div>
+            <figcaption>동시 요청 수에 따른 사용자당 생성 속도와 전체 출력 처리량 · <a href="{{ ai_manual }}assets/curve.jpg">그래프 확대</a></figcaption>
+          </figure>
+          <div class="aidc-view-copy">
+            <h3 id="aidc-view-title-workloads">사용자 한 명의 응답 속도를 지키면서 전체 출력을 얼마나 높일 수 있을까?</h3>
+            <p>그래프에서 오른쪽으로 갈수록 한 사용자가 초당 받는 토큰이 많아지고, 위로 갈수록 서비스 전체의 출력이 늘어납니다. 동시 요청 수를 바꿔 가며 Prefill과 Decode를 함께 처리하는 구성과 두 단계를 분리한 구성(P/D Disaggregation)을 비교합니다.</p>
+            <p>토큰당 지연 시간(TPOT) 목표가 40 ms라면 사용자당 생성 속도(Interactivity)는 최소 <strong>25 tok/s</strong>입니다. 이 조건을 만족하는 구간에서 전체 출력이 높은 후보를 찾고, 첫 토큰 지연(TTFT)도 확인합니다.</p>
+            <a class="aidc-textlink" href="#aidc-pd-analysis">지연 목표를 고정한 P/D 전력 비교</a>
+          </div>
+        </div>
+        {% endif %}
+        {% assign view_images = ai_images %}
+        {% if view.id == "what-if" %}{% assign view_images = ai_manual | append: "assets/" %}{% endif %}
         <div class="aidc-view"{% if view.id == "workloads" %} id="aidc-pd-analysis"{% endif %}>
           <figure>
-            <a class="aidc-image-link" href="{{ ai_images }}{{ view.image }}">
-              <img src="{{ ai_images }}{{ view.image }}" width="{{ view.width | default: 1120 }}" height="{{ view.height | default: 630 }}" loading="lazy" decoding="async" alt="{{ view.alt | escape }}">
+            <a class="aidc-image-link" href="{{ view_images }}{{ view.image }}">
+              <img src="{{ view_images }}{{ view.image }}" width="{{ view.width | default: 1120 }}" height="{{ view.height | default: 630 }}" loading="lazy" decoding="async" alt="{{ view.alt | escape }}">
             </a>
             <figcaption>{{ view.caption }}</figcaption>
           </figure>
           <div class="aidc-view-copy">
-            <h3 id="aidc-view-title-{{ view.id }}">{{ view.heading }}</h3>
+            <h3{% unless view.id == "workloads" %} id="aidc-view-title-{{ view.id }}"{% endunless %}>{{ view.heading }}</h3>
             <p>{{ view.summary }}</p>
             {% if view.metrics %}
             <dl class="aidc-workload-metrics">
@@ -65,11 +86,12 @@ layout: default
               </div>
               {% endfor %}
             </dl>
-            <p class="aidc-case-basis">{{ view.note }}</p>
             {% endif %}
+            {% if view.note %}<p class="aidc-case-basis">{{ view.note }}</p>{% endif %}
             {% assign video_version = view.video_version | default: 'mi3xx-su32' %}
             <div class="aidc-view-links">
-              <a class="aidc-textlink" href="{{ ai_media }}{{ view.video }}.mp4?v={{ video_version }}">영상 보기 <span>{{ view.time }}</span></a>
+              {% unless view.id == "workloads" %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.video }}.mp4?v={{ video_version }}">{{ view.video_label | default: "영상 보기" }} <span>{{ view.time }}</span></a>{% endunless %}
+              {% if view.extra_video %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.extra_video }}.mp4?v={{ video_version }}">{{ view.extra_label }} <span>{{ view.extra_time }}</span></a>{% endif %}
               {% if view.video_en %}<a class="aidc-textlink" href="{{ ai_media }}{{ view.video_en }}.mp4?v={{ video_version }}" lang="en">English video <span>1:02</span></a>{% endif %}
               <a class="aidc-textlink" href="{{ ai_manual }}{{ view.guide }}/">{{ view.label }} 매뉴얼</a>
               {% if view.detail %}<a class="aidc-textlink" href="#{{ view.detail }}">해석 사례 보기</a>{% endif %}
@@ -113,31 +135,29 @@ layout: default
           </div>
         </section>
         {% endif %}
+        {% if view.id == "what-if" %}
+        <div class="aidc-view">
+          <figure>
+            <a class="aidc-image-link" href="{{ ai_manual }}assets/manual-rehearsal-ko.jpg">
+              <img src="{{ ai_manual }}assets/manual-rehearsal-ko.jpg" width="1440" height="1000" loading="lazy" alt="CDU 정지와 복구에 따라 가용 GPU 수와 냉각수 온도가 변하는 운영 시뮬레이션">
+            </a>
+            <figcaption>CDU 한 대가 멈춘 동안 가용 GPU가 128개에서 64개로 줄고 복구 후 다시 늘어나는 예시</figcaption>
+          </figure>
+          <div class="aidc-view-copy">
+            <h3>서버 랙이나 CDU 한 대가 멈추면 남은 GPU로 작업을 배치할 수 있을까?</h3>
+            <p><strong>컴퓨트 랙 정지</strong> · 워크로드 배치 리허설에서 서버가 들어 있는 랙 하나를 제외합니다. 남은 GPU 수와 함께 같은 랙이나 SU 안에 복제본을 배치할 수 있는지 확인합니다.</p>
+            <p><strong>CDU 정지</strong> · 냉각수 분배 장치 한 대를 멈추고 가용 GPU 수와 냉각수 온도를 시간순으로 살핍니다. 배관망 해석에서는 남은 장치로 각 랙에 필요한 유량을 보낼 수 있는지 확인합니다.</p>
+            <div class="aidc-view-links">
+              <a class="aidc-textlink" href="{{ ai_manual }}review/">정지와 복구 시나리오</a>
+              <a class="aidc-textlink" href="{{ ai_manual }}cooling/">랙별 유량 확인</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
       </section>
       {% endfor %}
     </div>
-  </section>
-
-  <section class="aidc-section aidc-cases" aria-labelledby="aidc-cases-title">
-    <header class="aidc-section-head">
-      <h2 id="aidc-cases-title">MI355X 증설 전후의 네트워크 여유</h2>
-      <p>랙을 놓을 자리가 충분해도 스위치 한 대를 교체하는 동안 학습을 계속할 수 있을지는 별도로 확인해야 합니다.</p>
-    </header>
-    <article class="aidc-case">
-      <figure>
-        <a class="aidc-image-link" href="{{ ai_media }}what-if-ko.mp4?v=mi3xx-su32">
-          <img src="{{ ai_images }}expansion.webp" width="1120" height="630" loading="lazy" decoding="async" alt="두 배치 구역으로 확장된 MI355X 랙들과 상부 냉각 배관">
-        </a>
-        <figcaption><a href="{{ ai_media }}what-if-ko.mp4?v=mi3xx-su32">증설과 장애 시나리오 영상</a> · 1분 13초</figcaption>
-      </figure>
-      <div>
-        <h3>MI355X를 512에서 1,024 GPU로 늘리면</h3>
-        <p>이 예시에서는 노드 32대에 GPU를 8개씩 장착해 1 SU를 구성합니다. 2 SU에서 4 SU로 늘리면 노드는 64대에서 128대로 늘어납니다.</p>
-        <p>4 SU의 Rail 0에서 리프 한 대를 멈추면 계산된 업링크 용량은 <strong>60.8 → 45.6 Tb/s</strong>로 25% 줄어듭니다. 학습 처리량이 얼마나 줄었는지는 같은 작업의 스텝 시간으로 확인합니다.</p>
-        <a class="aidc-textlink" href="{{ ai_manual }}mi355x/">규모별 설계와 프로젝트 파일</a>
-      </div>
-    </article>
-    <p class="aidc-note">수치는 해당 설계와 워크로드 입력에 대한 계획 단계의 추정값입니다. 실제 장비의 성능과 설비 용량은 현장 조건으로 확인해야 합니다.</p>
+    <p class="aidc-note">화면의 수치는 예시 설계와 워크로드를 바탕으로 계산한 계획 단계의 추정값입니다.</p>
   </section>
 
   <section class="aidc-section aidc-close" aria-labelledby="aidc-about-title">

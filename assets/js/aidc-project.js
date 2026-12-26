@@ -15,6 +15,7 @@ for (const view of document.querySelectorAll("[data-aidc-views]")) {
       const active = index === selected;
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
+      if (!active) panels[index].querySelector("video")?.pause();
       panels[index].hidden = !active;
     });
     if (focus) tabs[selected].focus();
@@ -46,6 +47,12 @@ for (const view of document.querySelectorAll("[data-aidc-views]")) {
   };
   if (activateHash() < 0) activate(0);
   window.addEventListener("hashchange", activateHash);
+  // A repeated deep link does not trigger hashchange after a manual tab switch.
+  for (const link of document.querySelectorAll('.aidc-showcase a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) activateHash();
+    });
+  }
   tablist.hidden = false;
 }
 
@@ -62,7 +69,7 @@ for (const player of document.querySelectorAll("[data-aidc-player]")) {
     video.playsInline = true;
     video.poster = poster.querySelector("img").src;
     video.src = poster.href;
-    video.setAttribute("aria-label", "AIDC Studio 전체 소개 영상 · 한국어 자막");
+    video.setAttribute("aria-label", player.dataset.aidcPlayer || "AIDC Studio 전체 소개 영상 · 한국어 자막");
 
     video.addEventListener("error", () => {
       fallback = document.createElement("a");

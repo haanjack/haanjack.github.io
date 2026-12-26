@@ -111,21 +111,20 @@ html[data-theme-setting="dark"] .aidc-showcase {
 }
 .aidc-view-tabs button:hover { color: var(--aidc-accent); background: var(--aidc-panel); }
 .aidc-view-tabs button[aria-selected="true"] { color: var(--aidc-accent); border-bottom-color: currentColor; }
-.aidc-view,
-.aidc-case {
+.aidc-view {
   display: grid;
   grid-template-columns: 1.24fr .76fr;
   align-items: center;
   gap: clamp(24px, 5vw, 72px);
 }
 .aidc-view { margin: 22px 0 0; }
-.aidc-view h3, .aidc-case h3 { font-size: clamp(1.25rem, 2.22vw, 1.8rem); line-height: 1.42; }
-.aidc-view p, .aidc-case p { color: var(--aidc-muted); max-width: 62ch; margin: 11px 0; }
+.aidc-view h3 { font-size: clamp(1.25rem, 2.22vw, 1.8rem); line-height: 1.42; }
+.aidc-view p { color: var(--aidc-muted); max-width: 62ch; margin: 11px 0; }
 .aidc-view-links { display: flex; flex-wrap: wrap; gap: 8px 19px; }
 .aidc-view-links span { color: var(--aidc-muted); margin-left: 2px; font-size: .85em; font-weight: 450; }
 .aidc-image-link { display: block; border-radius: 8px; }
 .aidc-image-link img { width: 100%; height: auto; display: block; border-radius: inherit; }
-.aidc-case + .aidc-case { border-top: 1px solid var(--aidc-rule); margin-top: 35px; padding-top: 30px; }
+.aidc-view + .aidc-view { border-top: 1px solid var(--aidc-rule); margin-top: 35px; padding-top: 30px; }
 .aidc-showcase .aidc-note { color: var(--aidc-muted); font-size: .85rem; margin-top: 22px; }
 .aidc-close { display: grid; grid-template-columns: 1fr .8fr; gap: 36px 80px; padding-bottom: 0; }
 .aidc-close p { margin-top: 12px; max-width: 59ch; }
@@ -133,7 +132,7 @@ html[data-theme-setting="dark"] .aidc-showcase {
 .aidc-resources li { border-bottom: 1px solid var(--aidc-rule); padding: 9px 0 11px; display: grid; gap: 4px; }
 .aidc-resources span { color: var(--aidc-muted); font-size: .9rem; }
 @media (max-width: 850px) {
-  .aidc-hero, .aidc-view, .aidc-case, .aidc-close { grid-template-columns: 1fr; gap: 23px; }
+  .aidc-hero, .aidc-view, .aidc-close { grid-template-columns: 1fr; gap: 23px; }
   .aidc-showcase { width: min(680px, calc(100vw - 36px)); }
   .aidc-hero-copy { padding-bottom: 4px; }
   .aidc-showcase .aidc-intro { max-width: 60ch; }
