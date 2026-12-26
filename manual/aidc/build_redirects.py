@@ -46,6 +46,7 @@ def redirect(old_file: Path, new_file: Path) -> None:
 
 
 redirect(legacy_project / "index.html", project / "index.html")
+redirect(manual / "discussion/index.html", manual / "reference/index.html")
 for index in sorted((site / manual).rglob("index.html")):
     page = index.relative_to(site / manual)
     redirect(legacy_manual / page, manual / page)

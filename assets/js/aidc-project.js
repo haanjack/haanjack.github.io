@@ -36,7 +36,8 @@ for (const view of document.querySelectorAll("[data-aidc-views]")) {
   }
 
   const activateHash = () => {
-    const target = document.getElementById(location.hash.slice(1));
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id === "aidc-view-what-if" ? "aidc-view-resilience" : id);
     const requested = panels.findIndex((panel) => target && panel.contains(target));
     if (requested >= 0) {
       activate(requested);

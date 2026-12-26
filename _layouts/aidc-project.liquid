@@ -10,7 +10,7 @@ layout: default
     <div class="aidc-hero-copy">
       <h1 id="aidc-title">AIDC Studio</h1>
       <p class="aidc-lead">AI 데이터 홀 설계부터<br class="aidc-wide-only"> 토큰 생산량 예측까지</p>
-      <p class="aidc-intro">전력 한도가 정해진 데이터 홀에서 초당 몇 개의 토큰을 만들 수 있을까요? AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 부하를 걸어 성능과 소비전력을 추정하는 오픈소스 데스크톱 앱입니다.</p>
+      <p class="aidc-intro">AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 성능과 소비전력을 추정하는 오픈소스 데스크톱 앱입니다. 수전 한도에서 설치 가능한 GPU 수를 산정하고, 주어진 전력 안에서 출력 토큰을 가장 많이 생성하는 구성을 비교합니다.</p>
       <div class="aidc-links">
         <a class="aidc-button solid" href="{{ ai_source }}/releases/latest">설치 파일</a>
         <a class="aidc-button outline" href="{{ ai_manual }}">매뉴얼</a>
@@ -30,7 +30,7 @@ layout: default
   <section class="aidc-section" aria-labelledby="aidc-views-title">
     <header class="aidc-section-head">
       <h2 id="aidc-views-title">데이터 홀 설계와 시뮬레이션</h2>
-      <p>평상시의 설계와 성능은 랙·배치부터 워크로드까지 살펴보고, 장비를 정지하고 복구할 때의 변화는 What-if에서 확인하세요.</p>
+      <p>MI355X 데이터 홀에 GPU 512개를 배치한 사례입니다. 전력과 냉각 용량을 검토하고, 네트워크 구성과 서버 장애가 출력 처리량에 어떤 영향을 주는지 살펴봅니다.</p>
     </header>
     <div class="aidc-views" data-aidc-views>
       <div class="aidc-view-tabs" data-aidc-tablist hidden aria-label="AIDC Studio의 주요 화면">
@@ -39,38 +39,31 @@ layout: default
         {% endfor %}
       </div>
       {% for view in page.views %}
-      <section id="aidc-view-{{ view.id }}" aria-labelledby="aidc-view-title-{{ view.id }}">
-        {% if view.id == "workloads" %}
-        <div class="aidc-view" id="aidc-interactivity">
-          <figure>
-            <a class="aidc-image-link" href="{{ ai_manual }}assets/curve.jpg">
-              <img src="{{ ai_manual }}assets/curve.jpg" width="1920" height="1080" loading="lazy" alt="가로축은 사용자당 생성 속도, 세로축은 전체 출력 처리량인 DeepSeek-R1의 통합형과 P/D 분리형 비교 곡선">
-            </a>
-            <figcaption>동시 요청 수에 따른 사용자당 생성 속도와 전체 출력 처리량</figcaption>
-          </figure>
-          <div class="aidc-view-copy">
-            <h3 id="aidc-view-title-workloads">사용자 한 명의 응답 속도를 지키면서 전체 출력을 얼마나 높일 수 있을까?</h3>
-            <p>그래프에서 오른쪽으로 갈수록 한 사용자가 초당 받는 토큰이 많아지고, 위로 갈수록 서비스 전체의 출력이 늘어납니다. 동시 요청 수를 바꿔 가며 Prefill과 Decode를 함께 처리하는 구성과 두 단계를 분리한 구성(P/D Disaggregation)을 비교합니다.</p>
-            <p>토큰당 지연 시간(TPOT) 목표가 40 ms라면 사용자당 생성 속도(Interactivity)는 최소 <strong>25 tok/s</strong>입니다. 이 조건을 만족하는 구간에서 전체 출력이 높은 후보를 찾고, 첫 토큰 지연(TTFT)도 확인합니다.</p>
-            <a class="aidc-textlink" href="#aidc-pd-analysis">지연 목표를 고정한 P/D 전력 비교</a>
+      <section id="aidc-view-{{ view.id }}" aria-labelledby="aidc-tab-{{ view.id }}">
+        {% for item in view.sections %}
+        <article class="aidc-view"{% if item.id %} id="{{ item.id }}"{% endif %}>
+          <div class="aidc-captures">
+            <figure>
+              <a class="aidc-image-link" href="{{ ai_images }}{{ item.image }}.png">
+                <img src="{{ ai_images }}{{ item.image }}.png" width="1920" height="1080" loading="lazy" decoding="async" alt="{{ item.caption | escape }}">
+              </a>
+              <figcaption>{{ item.caption }}</figcaption>
+            </figure>
+            {% if item.extra %}
+            <figure>
+              <a class="aidc-image-link" href="{{ ai_images }}{{ item.extra }}.png">
+                <img src="{{ ai_images }}{{ item.extra }}.png" width="1920" height="1080" loading="lazy" decoding="async" alt="{{ item.extra_caption | escape }}">
+              </a>
+              <figcaption>{{ item.extra_caption }}</figcaption>
+            </figure>
+            {% endif %}
           </div>
-        </div>
-        {% endif %}
-        {% assign view_images = ai_images %}
-        {% if view.id == "what-if" %}{% assign view_images = ai_manual | append: "assets/" %}{% endif %}
-        <div class="aidc-view"{% if view.id == "workloads" %} id="aidc-pd-analysis"{% endif %}>
-          <figure>
-            <a class="aidc-image-link" href="{{ view_images }}{{ view.image }}">
-              <img src="{{ view_images }}{{ view.image }}" width="{{ view.width | default: 1120 }}" height="{{ view.height | default: 630 }}" loading="lazy" decoding="async" alt="{{ view.alt | escape }}">
-            </a>
-            <figcaption>{{ view.caption }}</figcaption>
-          </figure>
           <div class="aidc-view-copy">
-            <h3{% unless view.id == "workloads" %} id="aidc-view-title-{{ view.id }}"{% endunless %}>{{ view.heading }}</h3>
-            <p>{{ view.summary }}</p>
-            {% if view.metrics %}
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            {% if item.metrics %}
             <dl class="aidc-workload-metrics">
-              {% for metric in view.metrics %}
+              {% for metric in item.metrics %}
               <div>
                 <dt>{{ metric.label }}</dt>
                 <dd><strong>{{ metric.value }}</strong><span>{{ metric.comparison }}</span></dd>
@@ -78,84 +71,11 @@ layout: default
               {% endfor %}
             </dl>
             {% endif %}
-            {% if view.note %}<p class="aidc-case-basis">{{ view.note }}</p>{% endif %}
-            <div class="aidc-view-links">
-              <a class="aidc-textlink" href="{{ ai_manual }}{{ view.guide }}/">{{ view.label }} 매뉴얼</a>
-              {% if view.detail %}<a class="aidc-textlink" href="#{{ view.detail }}">해석 사례 보기</a>{% endif %}
-            </div>
+            {% if item.note %}<p class="aidc-case-basis">{{ item.note }}</p>{% endif %}
+            {% if item.guide %}<a class="aidc-textlink" href="{{ ai_manual }}{{ item.guide }}/">{{ item.link }}</a>{% endif %}
           </div>
-        </div>
-        {% if view.second %}
-        {% assign item = view.second %}
-        {% assign base = ai_manual | append: "assets/" %}
-        {% if view.id == "what-if" %}{% assign base = ai_images %}{% endif %}
-        <div class="aidc-view">
-          <figure>
-            <a class="aidc-image-link" href="{{ base }}{{ item.image }}">
-              <img src="{{ base }}{{ item.image }}" width="{{ item.width | default: 1920 }}" height="{{ item.height | default: 1080 }}" loading="lazy" alt="{{ item.caption | escape }}">
-            </a>
-            <figcaption>{{ item.caption }}</figcaption>
-          </figure>
-          <div class="aidc-view-copy">
-            <h3>{{ item.heading }}</h3>
-            <p>{{ item.summary }}</p>
-          </div>
-        </div>
-        {% endif %}
-        {% if view.id == 'cooling' %}
-        <section class="aidc-cfd-section" id="aidc-cfd-analysis" aria-labelledby="aidc-cfd-title">
-          <header class="aidc-section-head">
-            <h3 id="aidc-cfd-title">CFD 기류와 수평·수직 온도 단면</h3>
-            <p>1,024 GPU MI355X 데이터 홀의 CFD 결과입니다. 두 온도 단면은 같은 계산을 서로 다른 방향에서 보여줍니다.</p>
-          </header>
-          <div class="aidc-view aidc-airflow">
-            <figure>
-              <a class="aidc-image-link" href="{{ ai_images }}cfd-airflow.webp">
-                <img src="{{ ai_images }}cfd-airflow.webp" width="1120" height="630" loading="lazy" decoding="async" alt="랙 주변의 공기 흐름을 입자로 보여주는 데이터 홀 CFD 화면">
-              </a>
-            </figure>
-            <div class="aidc-view-copy">
-              <h4>3D 기류</h4>
-              <p>랙 사이를 지나가는 공기와 열이 통로 위로 빠져나가는 경로를 확인합니다.</p>
-            </div>
-          </div>
-          <div class="aidc-cfd">
-            <figure>
-              <a class="aidc-image-link" href="{{ ai_images }}cfd-sections.webp">
-                <img src="{{ ai_images }}cfd-sections.webp" width="800" height="588" loading="lazy" decoding="async" alt="왼쪽은 바닥 위 1.35m의 수평 온도 단면. 오른쪽 위는 점선을 따라 X=4.65m에서 자른 수직 온도 단면, 아래는 같은 위치의 바람 속도 분포">
-              </a>
-              <figcaption>온도 범례 20–45 °C · 공기 속도 범례 0–5 m/s · 그림을 누르면 확대됩니다.</figcaption>
-            </figure>
-            <div class="aidc-cfd-notes">
-              <dl>
-                <div><dt>수평 온도 · 바닥 위 1.35 m</dt><dd>같은 높이에서 랙 열과 통로를 비교합니다. 왼쪽 그림의 흰 점선이 오른쪽 수직 단면의 위치입니다.</dd></div>
-                <div><dt>수직 온도 · X = 4.65 m</dt><dd>절단선을 따라 바닥에서 천장까지 온도가 어떻게 달라지는지 살펴봅니다.</dd></div>
-                <div><dt>공기 속도 · 같은 수직 단면</dt><dd>오른쪽 아래 그림은 공기가 빠르거나 느린 구역을 보여줍니다. 온도 단면과 대조해 보고, 흐르는 방향은 3D 기류 보기에서 확인합니다.</dd></div>
-              </dl>
-              <p>급기 22 °C · 계산 격자 0.30 m · 천장 환기 공간 포함</p>
-              <a class="aidc-textlink" href="{{ ai_manual }}cooling/">냉각·열 검토 매뉴얼</a>
-            </div>
-          </div>
-        </section>
-        {% endif %}
-        {% if view.id == "what-if" %}
-        <div class="aidc-view">
-          <figure>
-            <a class="aidc-image-link" href="{{ ai_manual }}assets/manual-rehearsal-ko.jpg">
-              <img src="{{ ai_manual }}assets/manual-rehearsal-ko.jpg" width="1440" height="1000" loading="lazy" alt="CDU 정지와 복구에 따라 가용 GPU 수와 냉각수 온도가 변하는 운영 시뮬레이션">
-            </a>
-            <figcaption>CDU 한 대가 멈춘 동안 가용 GPU가 128개에서 64개로 줄고 복구 후 다시 늘어나는 예시</figcaption>
-          </figure>
-          <div class="aidc-view-copy">
-            <h3>CDU가 멈추면 몇 대의 GPU를 계속 쓸 수 있을까?</h3>
-            <p>냉각수 분배 장치 한 대를 멈추고 가용 GPU 수와 냉각수 온도를 시간순으로 살핍니다. 배관망 해석에서는 남은 장치로 각 랙에 필요한 유량을 보낼 수 있는지 확인합니다.</p>
-            <div class="aidc-view-links">
-              <a class="aidc-textlink" href="{{ ai_manual }}review/">정지와 복구 시나리오</a>
-              <a class="aidc-textlink" href="{{ ai_manual }}cooling/">랙별 유량 확인</a>
-            </div>
-          </div>
-        </div>
-        {% endif %}
+        </article>
+        {% endfor %}
       </section>
       {% endfor %}
     </div>

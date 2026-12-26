@@ -31,18 +31,33 @@ markdown_extensions:
 - tables
 - toc
 nav:
-- 설계 검토 순서: index.md
-- 설치와 프로젝트 관리: desktop.md
-- AI 도우미와 MCP: assistant.md
-- 데이터 홀과 통로: hall.md
-- Compute와 SU 설계: compute.md
-- 소규모 클러스터: small.md
-- MI355X 확장: mi355x.md
-- Helios 확장: helios.md
-- 네트워크와 배선: network.md
-- 전력과 냉각: cooling.md
-- 학습과 네트워크 장애: training.md
-- 추론과 토큰당 에너지: inference.md
-- 증설 검토와 설계 인계: review.md
-- 레퍼런스: reference.md
-- 기술 토론: discussion.md
+- 시작하기:
+  - 설치와 개요: index.md
+  - 프로젝트 관리: desktop.md
+  - 설계 검토와 작업 순서: workflow.md
+  - 설계안 비교와 산출물: review.md
+  - 도면 출력: drawings.md
+- 배치:
+  - 데이터 홀과 통로: hall.md
+  - Compute와 SU: compute.md
+  - 소규모 클러스터: small.md
+  - MI355X 확장: mi355x.md
+  - Helios 확장: helios.md
+- 전력:
+  - 전력 예산과 배전 계통: power.md
+- 냉각:
+  - 수랭 회로와 CFD: cooling.md
+- 네트워크:
+  - Rail 설계와 배선: network.md
+- 워크로드:
+  - 학습과 추론 설정: workload.md
+  - P/D 구성과 토큰당 에너지: inference.md
+- 장애 대응:
+  - 전력·냉각·서버 장애: resilience.md
+  - 네트워크 장애와 학습 성능: training.md
+- 레퍼런스:
+  - 프로젝트 파일과 단위: reference.md
+  - AI 도우미와 MCP: assistant.md
+  - 설계 규격과 해석 근거: standards.md
+  - 기술 문서와 외부 자료: sources.md
+  - 오픈소스와 외부 자산: software.md
