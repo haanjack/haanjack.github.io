@@ -22,7 +22,7 @@ Available GPU count can fall immediately. Coolant temperature responds more slow
 
 ## Stop and restart one server
 
-The individual server control requires the development build. Desktop v0.1.21 does not include it.
+The individual server control requires the development build. Desktop v0.1.22 does not include it.
 
 1. Open the topology in **Network configuration**, select the workload and start playback.
 2. Identify an active server by rack and node. Failing the server removes its GPUs and NICs across all rails.

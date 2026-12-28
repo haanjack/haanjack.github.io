@@ -1,6 +1,6 @@
 # AIDC Studio manual
 
-AIDC Studio estimates how much power, cooling and network capacity a GPU cluster needs and how much work it can do. This manual covers desktop release **v0.1.21**. Sections that use a development build say so.
+AIDC Studio estimates how much power, cooling and network capacity a GPU cluster needs and how much work it can do. This manual covers desktop release **v0.1.22**. Sections that use a development build say so.
 
 ## Installation and first run
 

@@ -1,6 +1,6 @@
 # 설치와 프로젝트 관리
 
-[데스크톱 배포 파일](https://github.com/haanjack/AIDC-Studio/releases/latest)에서 운영체제에 맞는 파일을 받습니다. 0.1.21은 데스크톱 앱만 배포합니다. 별도 서버나 Docker를 설치할 필요가 없습니다.
+[데스크톱 배포 파일](https://github.com/haanjack/AIDC-Studio/releases/latest)에서 운영체제에 맞는 파일을 받습니다. 0.1.22은 데스크톱 앱만 배포합니다. 별도 서버나 Docker를 설치할 필요가 없습니다.
 
 | 운영체제 | 파일 | 실행 방법 |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | macOS | macos-arm64.zip 또는 macos-x64.zip | Apple Silicon은 arm64, Intel은 x64를 받습니다. 압축을 풀고 앱을 응용 프로그램 폴더로 옮깁니다. |
 | Linux x64 | linux64.tar.gz | 압축을 풀고 `aidc-studio-desktop/aidc-studio`를 실행합니다. |
 
-macOS 0.1.21은 Apple 공증을 받지 않았습니다. 처음 실행할 때 차단되면 [배포 안내](https://github.com/haanjack/AIDC-Studio/blob/v0.1.21/tools/release/README-RELEASE.md#macos--desktop)를 확인합니다.
+macOS 0.1.22은 Apple 공증을 받지 않았습니다. 처음 실행할 때 차단되면 [배포 안내](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/tools/release/README-RELEASE.md#macos--desktop)를 확인합니다.
 
 ## 처음 열 때
 

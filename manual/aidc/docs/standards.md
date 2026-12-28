@@ -1,6 +1,6 @@
 # 설계 규격과 해석 근거
 
-[앱의 규격 등록부](https://github.com/haanjack/AIDC-Studio/blob/v0.1.21/packages/core/src/standards/registry.ts)에 수록된 68건입니다. 상태는 등록부에 기록된 문서의 검토 단계입니다. 초안(draft)과 검토본(review)은 버전에 따라 조건이 바뀝니다. 외부 자료(external)는 장비 사양이나 해석 방법의 근거로 사용합니다. 각 문서의 적용 범위와 판본은 설계 기준서에 별도로 기록합니다.
+[앱의 규격 등록부](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/packages/core/src/standards/registry.ts)에 수록된 68건입니다. 상태는 등록부에 기록된 문서의 검토 단계입니다. 초안(draft)과 검토본(review)은 버전에 따라 조건이 바뀝니다. 외부 자료(external)는 장비 사양이나 해석 방법의 근거로 사용합니다. 각 문서의 적용 범위와 판본은 설계 기준서에 별도로 기록합니다.
 
 ## 컴퓨트
 
