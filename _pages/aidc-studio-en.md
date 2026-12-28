@@ -7,7 +7,7 @@ lang: en
 studio_alternate: /aidc-studio/
 og_image: /assets/img/aidc/showcase/hall.webp
 lead: From rack layout to token throughput
-intro: AIDC Studio is an open source desktop app for planning AI data halls. Lay out the racks and supporting equipment, estimate how many GPUs the site can power, and compare the output token rates of configurations that fit the same power budget.
+intro: AIDC Studio is a desktop app for planning AI data halls. Lay out the racks and supporting equipment, estimate how many GPUs the site can power, and compare the output token rates of configurations that fit the same power budget.
 download: Download
 manual: Manual
 examples: Examples

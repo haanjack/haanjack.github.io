@@ -1,7 +1,7 @@
 ---
 layout: aidc-project
 title: AIDC Studio
-description: GPU 랙 배치부터 추론 처리량까지, AI 데이터 홀의 전력·냉각·네트워크를 검토하는 오픈소스 데스크톱 앱
+description: GPU 랙 배치부터 추론 처리량까지, AI 데이터 홀의 전력·냉각·네트워크를 검토하는 데스크톱 앱
 lang: ko
 studio_alternate: /en/aidc-studio/
 permalink: /aidc-studio/
@@ -9,7 +9,7 @@ importance: 2
 img: /assets/img/aidc/showcase/hall.webp
 og_image: /assets/img/aidc/showcase/hall.webp
 lead: 'AI 데이터 홀 설계부터<br class="aidc-wide-only"> 토큰 생산량 예측까지'
-intro: 'AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 성능과 소비전력을 추정하는 오픈소스 데스크톱 앱입니다. 수전 한도에서 설치 가능한 GPU 수를 산정하고, 주어진 전력 안에서 출력 토큰을 가장 많이 생성하는 구성을 비교합니다.'
+intro: 'AIDC Studio는 GPU 랙과 설비를 배치하고 학습·추론 성능과 소비전력을 추정하는 데스크톱 앱입니다. 수전 한도에서 설치 가능한 GPU 수를 산정하고, 주어진 전력 안에서 출력 토큰을 가장 많이 생성하는 구성을 비교합니다.'
 download: '설치 파일'
 manual: '매뉴얼'
 examples: '예시 프로젝트'

@@ -8,8 +8,6 @@ AIDC Studio provides a read-only snapshot to local Model Context Protocol (MCP) 
 2. In **Preferences**, open **MCP sharing**. Check the project, hall, unsaved changes and completed studies. An SU draft still being edited is excluded.
 3. Select a duration and choose **Share read-only**. Before opening another design, check the shared name and timestamp.
 
-![Sharing scope, duration and client selection](/assets/img/aidc/en/mcp-scope.png)
-
 | Duration | Snapshot lifetime |
 |---|---|
 | 30 minutes (default) | Expires after 30 minutes or when you change project or hall. Closing the window can end sharing sooner |
@@ -19,12 +17,11 @@ An external client can forward retrieved data to its own service. Stopping shari
 
 ## Configure a client
 
-Select the client and choose **Copy settings**. The paths refer to this computer. Generate a new configuration if you move the app or project storage.
+In the current development build, select **ChatGPT setup → Copy settings**. The paths refer to this computer. Generate a new configuration if you move the app or project storage.
 
 | Client | Configuration |
 |---|---|
 | ChatGPT Desktop with a local Codex host | Add the generated `[mcp_servers.aidc_studio]` entry to the host's `~/.codex/config.toml` |
-| Claude Desktop | In Settings, open Developer and edit the configuration. Paste the JSON into an empty file or merge just `aidc_studio` under `mcpServers` |
 
 Keep other server entries intact. Update an existing entry with the same name. Restart the client with AIDC Studio running and check the project, hall and sharing time.
 

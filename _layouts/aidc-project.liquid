@@ -87,6 +87,7 @@ layout: default
       {% endfor %}
     </div>
     <p class="aidc-note">{{ page.footnote }}</p>
+    <p class="aidc-note">{% if page.lang == 'en' %}Source code · {% else %}소스 코드 이용 조건 · {% endif %}<a href="{{ ai_source }}/blob/main/LICENSE">Apache 2.0-NC</a> · <a href="{{ ai_manual }}software/">{% if page.lang == 'en' %}Restrictions and third-party licenses{% else %}이용 제한과 제3자 라이선스{% endif %}</a></p>
   </section>
 
 </div>

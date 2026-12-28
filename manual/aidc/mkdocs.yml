@@ -64,7 +64,7 @@ nav:
   - 프로젝트 파일과 단위: reference.md
   - 설계 규격과 해석 근거: standards.md
   - 기술 문서와 비교 자료: sources.md
-  - 오픈소스와 외부 자산: software.md
+  - 라이선스와 외부 자산: software.md
 hooks:
   - language.py
 extra_javascript:
