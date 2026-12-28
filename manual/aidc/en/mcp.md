@@ -17,7 +17,9 @@ An external client can forward retrieved data to its own service. Stopping shari
 
 ## Configure a client
 
-In the current development build, select **ChatGPT setup → Copy settings**. The paths refer to this computer. Generate a new configuration if you move the app or project storage.
+In the current development build, AIDC Studio provides MCP setup for ChatGPT desktop. Claude Desktop is no longer officially supported. The MCP server accepts manually configured connections regardless of client name. To disconnect one app, remove `aidc_studio` from its MCP configuration and restart that app. **Stop sharing** in AIDC Studio blocks further reads for all clients.
+
+Select **ChatGPT setup → Copy settings**. The paths refer to this computer. Generate a new configuration if you move the app or project storage.
 
 | Client | Configuration |
 |---|---|
