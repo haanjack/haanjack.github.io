@@ -55,3 +55,52 @@ for (const view of document.querySelectorAll("[data-aidc-views]")) {
   }
   tablist.hidden = false;
 }
+
+const player = document.querySelector(".aidc-player");
+if (player && typeof player.showModal === "function") {
+  const video = player.querySelector("video");
+  const picker = player.querySelector("select");
+  const trigger = document.getElementById("aidc-watch");
+  const url = new URL(location.href);
+  function loadClip() {
+    const option = picker.selectedOptions[0];
+    video.src = "https://haanjack.github.io/AIDC-Studio-Media/videos/" + option.dataset.file + ".mp4?v=0.1.22";
+    video.setAttribute("aria-label", option.text);
+    if (!player.open) player.showModal();
+  }
+  function updateLink(key) {
+    const current = new URL(location.href);
+    if (key) current.searchParams.set("video", key);
+    else current.searchParams.delete("video");
+    history.replaceState(history.state, "", current);
+  }
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    loadClip();
+    updateLink(picker.value);
+  });
+  picker.addEventListener("change", () => {
+    const playing = !video.paused;
+    loadClip();
+    updateLink(picker.value);
+    if (playing) video.play().catch(() => {});
+  });
+  player.querySelector("button").addEventListener("click", () => player.close());
+  player.addEventListener("click", (event) => {
+    if (event.target === player) player.close();
+  });
+  player.addEventListener("close", () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    updateLink(null);
+    trigger.focus({ preventScroll: true });
+  });
+  const requested = url.searchParams.get("video");
+  if ([...picker.options].some((option) => option.value === requested)) {
+    picker.value = requested;
+    loadClip();
+  }
+}

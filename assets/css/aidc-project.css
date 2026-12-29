@@ -124,3 +124,12 @@ html[data-theme-setting="dark"] .aidc-showcase {
 .aidc-workload-metrics strong { color: var(--aidc-accent); font-weight: 700; }
 .aidc-workload-metrics dd span { font-variant-numeric: tabular-nums; }
 .aidc-view .aidc-case-basis { font-size: .88rem; }
+
+.aidc-player { margin: auto; padding: 0; width: min(94vw, 148vh, 1600px); border: 1px solid #414d57; border-radius: 10px; background: #10171e; color: white; }
+.aidc-player::backdrop { background: rgba(3, 8, 14, .8); }
+body:has(.aidc-player[open]) { overflow: hidden; }
+.aidc-player video { width: 100%; display: block; aspect-ratio: 16 / 9; background: black; }
+.aidc-video-actions { display: flex; align-items: center; gap: .65rem; padding: .75rem; }
+.aidc-video-actions label { margin: 0; }
+.aidc-video-actions button, .aidc-video-actions select { border-radius: 5px; border: 1px solid #56636e; color: white; background: #1a2631; padding: .45rem; font: inherit; cursor: pointer; }
+.aidc-video-actions select { min-width: 0; flex: 1; }

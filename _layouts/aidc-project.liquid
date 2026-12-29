@@ -22,6 +22,7 @@ layout: default
         <a class="aidc-button solid" href="{{ ai_source }}/releases/latest">{{ page.download }}</a>
         <a class="aidc-button outline" href="{{ ai_manual }}">{{ page.manual }}</a>
         <a class="aidc-textlink" href="{{ ai_source }}/tree/main/examples/architecture">{{ page.examples }}</a>
+        <a class="aidc-textlink" id="aidc-watch" href="https://haanjack.github.io/AIDC-Studio-Media/videos/studio-tour{% if page.lang == 'ko' %}-ko{% endif %}.mp4?v=0.1.22">{% if page.lang == 'en' %}Watch demos{% else %}영상 보기{% endif %}</a>
         <a class="aidc-textlink" href="{{ ai_source }}">GitHub</a>
       </div>
       <p class="aidc-hero-result"><a class="aidc-textlink" href="#aidc-pd-analysis">{{ page.result }}</a></p>
@@ -89,6 +90,26 @@ layout: default
     <p class="aidc-note">{{ page.footnote }}</p>
     <p class="aidc-note">{% if page.lang == 'en' %}Source code · {% else %}소스 코드 이용 조건 · {% endif %}<a href="{{ ai_source }}/blob/main/LICENSE">Apache 2.0-NC</a> · <a href="{{ ai_manual }}software/">{% if page.lang == 'en' %}Restrictions and third-party licenses{% else %}이용 제한과 제3자 라이선스{% endif %}</a></p>
   </section>
+
+  <dialog class="aidc-player" aria-labelledby="aidc-video-label">
+    <div class="aidc-video-actions">
+      <label id="aidc-video-label" for="aidc-video">{% if page.lang == 'en' %}Videos{% else %}영상{% endif %}</label>
+      <select id="aidc-video">
+        <option value="studio-tour" data-file="{% if page.lang == 'en' %}studio-tour{% else %}studio-tour-ko{% endif %}">{% if page.lang == 'en' %}Studio tour{% else %}전체 영상{% endif %} · 3:12</option>
+        <option value="planning" data-file="{% if page.lang == 'en' %}planning{% else %}planning-ko{% endif %}">{% if page.lang == 'en' %}SU design and data hall layout{% else %}SU 구성과 데이터 홀 배치{% endif %} · 0:58</option>
+        <option value="network" data-file="{% if page.lang == 'en' %}network{% else %}network-ko{% endif %}">{% if page.lang == 'en' %}Ports, cables and traffic{% else %}포트와 케이블, 네트워크 트래픽{% endif %} · 1:00</option>
+        <option value="rail-topology" data-file="{% if page.lang == 'en' %}rail-topology-en{% else %}rail-topology-ko{% endif %}">{% if page.lang == 'en' %}Network topology{% else %}네트워크 토폴로지{% endif %} · 0:27</option>
+        <option value="network-fault-replay" data-file="{% if page.lang == 'en' %}network-fault-replay-en{% else %}network-fault-replay-ko{% endif %}">{% if page.lang == 'en' %}Cable and NIC failures{% else %}케이블·NIC 장애{% endif %} · 0:20</option>
+        <option value="workload-power" data-file="{% if page.lang == 'en' %}workload-power{% else %}workload-power-ko{% endif %}">{% if page.lang == 'en' %}Workloads and power{% else %}워크로드와 전력{% endif %} · 0:43</option>
+        <option value="cooling" data-file="{% if page.lang == 'en' %}cooling{% else %}cooling-ko{% endif %}">{% if page.lang == 'en' %}Liquid cooling and airflow{% else %}수랭과 공기 흐름{% endif %} · 1:03</option>
+        <option value="what-if" data-file="{% if page.lang == 'en' %}what-if{% else %}what-if-ko{% endif %}">{% if page.lang == 'en' %}Spine and CDU outages{% else %}스파인과 CDU 장애{% endif %} · 0:41</option>
+        <option value="scale" data-file="{% if page.lang == 'en' %}scale-en{% else %}scale-ko{% endif %}">{% if page.lang == 'en' %}MI355X and Helios scale examples{% else %}MI355X와 Helios 규모별 구성{% endif %} · 0:43</option>
+
+      </select>
+      <button type="button">{% if page.lang == 'en' %}Close{% else %}닫기{% endif %}</button>
+    </div>
+    <video controls playsinline preload="metadata"></video>
+  </dialog>
 
 </div>
 <script defer src="{{ '/assets/js/aidc-project.js' | relative_url }}"></script>
