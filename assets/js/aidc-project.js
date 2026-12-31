@@ -64,7 +64,8 @@ if (player && typeof player.showModal === "function") {
   const url = new URL(location.href);
   function loadClip() {
     const option = picker.selectedOptions[0];
-    video.src = "https://haanjack.github.io/AIDC-Studio-Media/videos/" + option.dataset.file + ".mp4?v=0.1.22";
+    const version = option.dataset.version || "0.1.22";
+    video.src = "https://haanjack.github.io/AIDC-Studio-Media/videos/" + option.dataset.file + ".mp4?v=" + version;
     video.setAttribute("aria-label", option.text);
     if (!player.open) player.showModal();
   }
