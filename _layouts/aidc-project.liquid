@@ -88,7 +88,7 @@ layout: default
       {% endfor %}
     </div>
     <p class="aidc-note">{{ page.footnote }}</p>
-    <p class="aidc-note">{% if page.lang == 'en' %}Source code · {% else %}소스 코드 이용 조건 · {% endif %}<a href="{{ ai_source }}/blob/main/LICENSE">Apache 2.0-NC</a> · <a href="{{ ai_manual }}software/">{% if page.lang == 'en' %}Restrictions and third-party licenses{% else %}이용 제한과 제3자 라이선스{% endif %}</a></p>
+    <p class="aidc-note">{% if page.lang == 'en' %}Source code · {% else %}소스 코드 이용 조건 · {% endif %}<a href="{{ ai_source }}/blob/main/LICENSE">Apache License 2.0</a> · <a href="{{ ai_manual }}software/">{% if page.lang == 'en' %}Release terms and third-party licenses{% else %}릴리스별 이용 조건과 제3자 라이선스{% endif %}</a> · <a href="https://github.com/haanjack/AIDC-Studio-Media/blob/main/NOTICE">{% if page.lang == 'en' %}Video and screenshot credits{% else %}영상·스크린샷 자산 고지{% endif %}</a></p>
   </section>
 
   <dialog class="aidc-player" aria-labelledby="aidc-video-label">
@@ -109,6 +109,7 @@ layout: default
       <button type="button">{% if page.lang == 'en' %}Close{% else %}닫기{% endif %}</button>
     </div>
     <video controls playsinline preload="metadata"></video>
+    <p class="aidc-note"><a href="https://github.com/haanjack/AIDC-Studio-Media/blob/main/NOTICE">{% if page.lang == 'en' %}Video and screenshot credits{% else %}영상·스크린샷 자산 고지{% endif %}</a></p>
   </dialog>
 
 </div>

@@ -1,8 +1,6 @@
 # Licenses and assets
 
-AIDC Studio v0.1.22 ships under [Apache 2.0-NC](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/LICENSE), a source-available license. Section 10 excludes Anthropic and related parties. It also prohibits knowingly supplying the work to them. Independent users may choose their own tools for their own non-Anthropic purposes.
-
-The [v0.1.21 release](https://github.com/haanjack/AIDC-Studio/blob/v0.1.21/LICENSE) retains its Apache 2.0 license. Third-party software and separately licensed assets keep their own terms.
+The current AIDC Studio source uses the [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE). Previously published desktop installers retain their accompanying terms, including [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE). Third-party software and separately licensed assets retain their own terms.
 
 The [v0.1.22 lockfile](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/package-lock.json) includes build tools, tests and optional platform packages. For the software distributed with the app, see the [third-party notices](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md) and [NOTICE](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/NOTICE).
 
@@ -13,6 +11,8 @@ Electron bundles Chromium and Node.js. See the [Node.js license](https://github.
 The 3D view uses SimReady models of the NVIDIA DGX GB300 NVL72 and Vertiv CoolChip XDU2300 at several resolutions. See the [asset notices](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md#c-other-shipped-components) for authorship and modifications. The [asset credits](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/apps/web/public/assets/CREDITS.json) cover Google's Turbo color map, Poly Haven's Autumn Field (Pure Sky) lighting and a subset of Noto Sans SemiBold glyphs.
 
 The documentation uses [Jekyll](https://jekyllrb.com/), [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+
+See the [media notices](https://github.com/haanjack/AIDC-Studio-Media/blob/main/NOTICE) for sources, licenses and modifications to assets shown in videos and screenshots.
 
 ## 3D asset processing
 

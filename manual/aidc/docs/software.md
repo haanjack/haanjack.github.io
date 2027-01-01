@@ -1,8 +1,6 @@
 # 라이선스와 외부 자산
 
-AIDC Studio는 v0.1.22부터 [Apache 2.0-NC](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/LICENSE)를 적용합니다. 제10조는 Anthropic과 그 계열사 등 적용 제외 대상에 이용 권한을 부여하지 않습니다. 이들에게 의도적으로 코드나 파생물을 제공하는 행위도 금지합니다. 독립적인 사용자는 Anthropic을 위한 작업이 아니라면 도구를 자유롭게 선택할 수 있습니다.
-
-기존 [v0.1.21 배포본](https://github.com/haanjack/AIDC-Studio/blob/v0.1.21/LICENSE)에는 Apache 2.0이 계속 적용됩니다. 외부 소프트웨어와 별도 라이선스로 배포하는 자산은 각각의 이용 조건을 따릅니다.
+AIDC Studio의 현재 소스에는 [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE)이 적용됩니다. [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE)를 비롯한 기존 설치 파일은 동봉된 조건을 따릅니다. 외부 소프트웨어와 별도 라이선스가 있는 자산에는 각 조건이 계속 적용됩니다.
 
 아래 목록은 [v0.1.22의 의존성 잠금 파일](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/package-lock.json)에 기록된 외부 패키지를 이름과 버전으로 구분합니다. 직접 의존성과 전이 의존성, 빌드와 시험 도구, 플랫폼별 선택 패키지를 포함합니다. 실제 배포 항목의 저작권과 이용 조건은 [제3자 고지 전문](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md)과 [NOTICE](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/NOTICE)에 수록했습니다.
 
@@ -12,6 +10,8 @@ AIDC Studio는 v0.1.22부터 [Apache 2.0-NC](https://github.com/haanjack/AIDC-St
 - 3D 장비 모델은 NVIDIA DGX GB300 NVL72와 Vertiv CoolChip XDU2300의 SimReady 원본과 해상도별 파생 모델을 사용합니다. 원저작자와 가공 방식은 [외부 자산별 고지](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md#c-other-shipped-components)에 명시했습니다.
 - 색상표는 Google Turbo, 환경광은 Poly Haven의 Autumn Field (Pure Sky), 랙 글자는 Noto Sans SemiBold의 일부 글리프를 사용합니다. [3D 자산 출처 목록](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/apps/web/public/assets/CREDITS.json)에서 항목별 출처를 확인할 수 있습니다.
 - 문서 사이트에는 [Jekyll](https://jekyllrb.com/), [MkDocs](https://www.mkdocs.org/), [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)를 사용합니다.
+
+영상과 스크린샷에 나온 자산의 원본, 라이선스, 변경 내용은 [영상 자산 고지](https://github.com/haanjack/AIDC-Studio-Media/blob/main/NOTICE)에 정리했습니다.
 
 ## 3D 자산 가공 도구
 
