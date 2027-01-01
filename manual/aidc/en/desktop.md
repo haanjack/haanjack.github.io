@@ -1,6 +1,6 @@
 # Installation and project management
 
-Choose a [desktop package](https://github.com/haanjack/AIDC-Studio/releases/latest). Version 0.1.22 runs without a separate server or Docker installation.
+Choose a [desktop package](https://github.com/haanjack/AIDC-Studio/releases/tag/v0.1.25). Version 0.1.25 runs without a separate server or Docker installation.
 
 | Platform | Package | Launch |
 |---|---|---|
@@ -8,7 +8,7 @@ Choose a [desktop package](https://github.com/haanjack/AIDC-Studio/releases/late
 | macOS | macos-arm64.zip or macos-x64.zip | Choose arm64 for Apple silicon or x64 for Intel. Unzip and move the app to Applications. |
 | Linux x64 | linux64.tar.gz | Extract the archive and run `aidc-studio-desktop/aidc-studio`. |
 
-Apple has not notarized the v0.1.22 macOS build. If macOS blocks the first launch, consult the [release notes](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/tools/release/README-RELEASE.md#macos--desktop).
+Apple has not notarized the v0.1.25 macOS build. If macOS blocks the first launch, consult the [release notes](https://github.com/haanjack/AIDC-Studio/blob/v0.1.25/tools/release/README-RELEASE.md#macos--desktop).
 
 ## First launch
 

@@ -1,6 +1,6 @@
 # 라이선스와 외부 자산
 
-AIDC Studio의 현재 소스에는 [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE)이 적용됩니다. [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE)를 비롯한 기존 설치 파일은 동봉된 조건을 따릅니다. 외부 소프트웨어와 별도 라이선스가 있는 자산에는 각 조건이 계속 적용됩니다.
+현재 소스와 [v0.1.25 데스크톱 배포본](https://github.com/haanjack/AIDC-Studio/releases/tag/v0.1.25)에는 [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE)이 적용됩니다. [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE)를 비롯한 기존 설치 파일은 동봉된 조건을 따릅니다. 외부 소프트웨어와 별도 라이선스가 있는 자산에는 각 조건이 계속 적용됩니다.
 
 아래 목록은 [v0.1.22의 의존성 잠금 파일](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/package-lock.json)에 기록된 외부 패키지를 이름과 버전으로 구분합니다. 직접 의존성과 전이 의존성, 빌드와 시험 도구, 플랫폼별 선택 패키지를 포함합니다. 실제 배포 항목의 저작권과 이용 조건은 [제3자 고지 전문](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md)과 [NOTICE](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/NOTICE)에 수록했습니다.
 

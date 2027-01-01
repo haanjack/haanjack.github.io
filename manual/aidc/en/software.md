@@ -1,6 +1,6 @@
 # Licenses and assets
 
-The current AIDC Studio source uses the [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE). Previously published desktop installers retain their accompanying terms, including [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE). Third-party software and separately licensed assets retain their own terms.
+The current source and [v0.1.25 desktop release](https://github.com/haanjack/AIDC-Studio/releases/tag/v0.1.25) use the [Apache License 2.0](https://github.com/haanjack/AIDC-Studio/blob/main/LICENSE). Previously published desktop installers retain their accompanying terms, including [v0.1.24](https://github.com/haanjack/AIDC-Studio/blob/v0.1.24/LICENSE). Third-party software and separately licensed assets retain their own terms.
 
 The [v0.1.22 lockfile](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/package-lock.json) includes build tools, tests and optional platform packages. For the software distributed with the app, see the [third-party notices](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/THIRD_PARTY_NOTICES.md) and [NOTICE](https://github.com/haanjack/AIDC-Studio/blob/v0.1.22/NOTICE).
 

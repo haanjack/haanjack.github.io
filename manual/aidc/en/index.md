@@ -4,7 +4,7 @@ AIDC Studio estimates how much power, cooling and network capacity a GPU cluster
 
 ## Installation and first run
 
-Download the [desktop release](https://github.com/haanjack/AIDC-Studio/releases/latest) for your operating system. See [Project management](desktop.md) for installation steps and macOS restrictions.
+Download the [desktop release](https://github.com/haanjack/AIDC-Studio/releases/tag/v0.1.25) for your operating system. See [Project management](desktop.md) for installation steps and macOS restrictions.
 
 Open the 512 GPU MI355X example under **Example project**. To resume a design, select a recent project, check the floor plan on the right and click **Open**.
 

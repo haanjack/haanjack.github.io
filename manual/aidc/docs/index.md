@@ -4,7 +4,7 @@ AIDC Studio는 GPU 서버의 구성과 데이터 홀 배치를 바탕으로 전�
 
 ## 설치와 첫 실행
 
-[배포 페이지](https://github.com/haanjack/AIDC-Studio/releases/latest)에서 Windows x64 설치 파일, Mac의 프로세서에 맞는 arm64 또는 x64 압축 파일, Linux x64 압축 파일 중 하나를 받습니다. 운영체제별 설치 절차와 macOS 실행 제한은 [프로젝트 관리](desktop.md)에 정리했습니다.
+[배포 페이지](https://github.com/haanjack/AIDC-Studio/releases/tag/v0.1.25)에서 Windows x64 설치 파일, Mac의 프로세서에 맞는 arm64 또는 x64 압축 파일, Linux x64 압축 파일 중 하나를 받습니다. 운영체제별 설치 절차와 macOS 실행 제한은 [프로젝트 관리](desktop.md)에 정리했습니다.
 
 시작 화면에서 **예시 프로젝트**를 선택하고 MI355X 512 GPU 구성을 엽니다. 기존 프로젝트는 **최근 프로젝트**에서 항목을 선택하면 오른쪽에 평면도가 표시됩니다. 홀과 장비 배치를 확인한 뒤 **열기**를 누릅니다.
 
